@@ -4,247 +4,249 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E8">
-<title>Leeway: vacations with room to breathe</title>
+<title>Leeway: eat local, without the guesswork</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231E3A32'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23D8643A'/%3E%3Crect x='5' y='22' width='30' height='12' fill='%231E3A32'/%3E%3Cpath d='M8 26c4-3 8 3 12 0s8 3 12 0' stroke='%23F7F2E8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --paper:#F7F2E8; --card:#FFFDF8; --ink:#1E3A32; --ink2:#465B53; --muted:#86928B;
   --line:#E6DECD; --terra:#D8643A; --terra-d:#B94F29; --terra-soft:#F7E1D3;
-  --sage:#DCE7DA; --sage-d:#5E8467; --sun:#EFB443; --sun-soft:#FBEFD2; --warn:#B8741A;
+  --sage:#DCE7DA; --sage-d:#4F7A5A; --sun:#EFB443; --sun-soft:#FBEFD2; --warn:#A8670F;
+  --plum:#6B4E71; --plum-soft:#EDE4EF;
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans JP","Noto Sans KR","Yu Gothic","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:var(--sans);color:var(--ink);background:#E9E2D3;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
-/* ---------- desktop stage ---------- */
-.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px;padding:32px}
+/* desktop stage */
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px;padding:24px}
 .blurb{max-width:300px}
 .blurb .mark{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:28px;font-weight:700}
 .blurb p{margin-top:14px;color:var(--ink2);line-height:1.55;font-size:15px}
 .blurb small{display:block;margin-top:22px;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .phone{position:relative;width:390px;height:844px;border-radius:52px;background:var(--paper);
   box-shadow:0 0 0 11px #1b1b1b,0 0 0 13px #3a3a3a,0 40px 80px -20px rgba(30,58,50,.45);overflow:hidden;flex-shrink:0}
-.statusbar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;
-  padding:0 34px 0 40px;font-size:15px;font-weight:600;z-index:30;pointer-events:none}
+.statusbar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 34px 0 40px;font-size:15px;font-weight:600;z-index:30;pointer-events:none}
 .statusbar .island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#111}
 .statusbar .icons{display:flex;gap:6px;align-items:center}
+.statusbar.light{color:var(--paper)}
 @media (max-width:520px){
-  body{background:var(--paper)}
-  .stage{padding:0;display:block}
-  .blurb{display:none}
+  body{background:var(--paper)} .stage{padding:0;display:block} .blurb{display:none}
   .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
-  .statusbar{display:none}
-  .screen{padding-top:14px!important}
+  .statusbar{display:none} .screen{padding-top:14px!important}
 }
 
-/* ---------- screens ---------- */
+/* screens */
 #app{position:absolute;inset:0}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:50px;animation:in .28s ease}
 @keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 22px 24px;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 8px;min-height:48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 8px;min-height:48px}
 .iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
 .iconbtn:active{background:var(--line)}
 .topbar .mini{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-weight:700;font-size:17px}
-.textbtn{font-size:13px;font-weight:600;color:var(--ink2);padding:8px 10px;border-radius:10px}
-.textbtn:active{background:var(--line)}
 .footer{padding:12px 22px 26px;background:linear-gradient(to top,var(--paper) 70%,rgba(247,242,232,0))}
-.btn{width:100%;height:56px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:650;font-size:17px;
-  display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,opacity .2s}
+.btn{width:100%;height:56px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:650;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,opacity .2s;text-align:center}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.35;pointer-events:none}
 .btn.terra{background:var(--terra)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{height:46px;font-size:15px;border-radius:13px}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--terra)}
 h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
-h1{font-size:34px;line-height:1.08}
-h2{font-size:27px;line-height:1.12;margin-top:6px}
-h3{font-size:19px}
-.sub{color:var(--ink2);font-size:15.5px;line-height:1.5;margin-top:10px}
-.section{margin-top:24px}
-.label{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:10px;display:flex;justify-content:space-between}
+h1{font-size:34px;line-height:1.08} h2{font-size:27px;line-height:1.12;margin-top:6px} h3{font-size:19px}
+.sub{color:var(--ink2);font-size:15px;line-height:1.5;margin-top:8px}
+.section{margin-top:22px}
+.label{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .label span{font-weight:500;color:var(--muted)}
 
 /* welcome */
 .welcome{background:var(--ink);color:var(--paper)}
-.welcome .art{height:300px;position:relative;margin-top:-50px}
+.welcome .art{height:290px;position:relative;margin-top:-50px}
 .welcome .art svg{position:absolute;inset:0;width:100%;height:100%}
-.welcome .content{padding:6px 28px 0;flex:1}
-.welcome h1{font-size:40px;color:var(--paper)}
+.welcome .content{padding:4px 28px 0;flex:1}
+.welcome h1{font-size:39px;color:var(--paper)}
 .welcome h1 em{font-style:italic;color:var(--sun)}
 .welcome .sub{color:#C9D3CC}
-.props{margin-top:22px;display:grid;gap:12px}
+.props{margin-top:20px;display:grid;gap:12px}
 .prop{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.4;color:#E4EAE4}
 .prop b{color:var(--paper)}
 .prop .dot{flex:0 0 28px;height:28px;border-radius:9px;background:rgba(247,242,232,.1);display:grid;place-items:center;font-size:14px}
 .welcome .footer{background:none}
 .welcome .btn{background:var(--terra);color:#fff}
-.welcome .fine{text-align:center;font-size:12.5px;color:#9FB0A6;margin-top:12px}
+.welcome .link{display:block;width:100%;text-align:center;font-size:13.5px;color:#C9D3CC;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
 .brandline{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:20px;color:var(--paper);position:absolute;left:28px;top:62px;z-index:2}
 
-/* chips & controls */
+/* controls */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14.5px;font-weight:550;transition:all .15s}
+.chip{padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:550;transition:all .15s}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.faith.on{background:var(--plum);border-color:var(--plum)}
+.chip.allergy.on{background:var(--terra);border-color:var(--terra)}
 .chip:active{transform:scale(.96)}
-.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.opt{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px;text-align:left;transition:all .15s}
-.opt .e{font-size:22px}
-.opt b{display:block;margin-top:6px;font-size:15px}
-.opt small{color:var(--muted);font-size:12.5px}
-.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
-.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px}
-.stepper button{width:44px;height:44px;border-radius:12px;background:var(--paper);font-size:22px;font-weight:600}
-.stepper .v{font-family:var(--serif);font-size:26px;font-weight:700}
-.stepper .v small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
-.select{width:100%;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font:inherit;font-size:15.5px;color:var(--ink);appearance:none;
+.countries{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.country{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px;position:relative;transition:all .15s}
+.country .f{font-size:28px;line-height:1}
+.country b{display:block;margin-top:8px;font-size:16px}
+.country small{color:var(--muted);font-size:12.5px}
+.country.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.country.on::after{content:"✓";position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center}
+.select{width:100%;height:50px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font:inherit;font-size:15px;color:var(--ink);appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231E3A32' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
-
-/* intake */
-.progress{display:flex;gap:6px;padding:0 22px 6px}
-.progress i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
-.progress i.on{background:var(--terra)}
-.qcard{margin-top:8px}
-.qcard .count{font-size:13px;color:var(--muted);font-weight:600}
-.pace{display:grid;gap:12px;margin-top:22px}
-.pace .opt{display:flex;gap:14px;align-items:center;padding:16px}
-.pace .opt .e{font-size:30px;width:48px;height:48px;border-radius:14px;background:var(--sun-soft);display:grid;place-items:center;flex:0 0 48px}
-.pace .opt b{margin-top:0}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
-.tile{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px 12px;text-align:left;position:relative;min-height:88px;transition:all .15s}
-.tile .e{font-size:26px}
-.tile b{display:block;margin-top:8px;font-size:14.5px}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:6px}
+.stepper button{width:42px;height:42px;border-radius:11px;background:var(--paper);font-size:22px;font-weight:600;text-align:center}
+.stepper .v{font-family:var(--serif);font-size:22px;font-weight:700}
+.stepper .v small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.panel h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.panel p.hint{font-size:13px;color:var(--ink2);margin:4px 0 12px;line-height:1.4}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:12px;padding:4px;margin-top:12px}
+.seg2 button{height:38px;border-radius:9px;font-size:13px;font-weight:650;color:var(--ink2);text-align:center}
+.seg2 button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tile{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:13px 12px;position:relative;min-height:84px;transition:all .15s}
+.tile .e{font-size:25px}
+.tile b{display:block;margin-top:6px;font-size:14.5px}
+.tile small{font-size:12px;color:var(--muted)}
 .tile.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.tile.on::after{content:"✓";position:absolute;right:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px;display:grid;place-items:center}
-.nochip.on{background:var(--terra);border-color:var(--terra)}
+.tile.on small{color:#B8C7BE}
+.tile.on::after{content:"✓";position:absolute;right:11px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px;display:grid;place-items:center}
 
 /* loading */
 .loading{justify-content:center;align-items:center;text-align:center;padding:0 34px}
-.orb{width:120px;height:120px;position:relative;margin-bottom:30px}
+.orb{width:116px;height:116px;margin-bottom:28px}
 .orb svg{width:100%;height:100%}
 .orb .spin{animation:spin 2.6s linear infinite;transform-origin:60px 60px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.lsteps{margin-top:26px;text-align:left;display:grid;gap:12px;width:100%}
+.lsteps{margin-top:24px;text-align:left;display:grid;gap:12px;width:100%}
 .lstep{display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--muted);opacity:.35;transition:all .35s}
 .lstep.on{opacity:1;color:var(--ink)}
 .lstep i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-style:normal;flex:0 0 22px}
 .lstep.done i{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
 
 /* results */
-.summaryline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
-.trip{margin-top:18px;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px -16px rgba(30,58,50,.4)}
-.trip .hero{height:140px;position:relative}
-.trip .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.badge{position:absolute;left:14px;top:14px;background:rgba(255,253,248,.94);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}
-.badge.alt{left:auto;right:14px;background:var(--ink);color:var(--paper)}
-.fit{position:absolute;right:14px;bottom:-22px;width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
-.fit b{font-family:var(--serif);font-size:19px;line-height:1}
-.fit small{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--muted);display:block;text-align:center}
-.trip .body{padding:18px 18px 18px}
-.trip h3{font-size:22px;padding-right:62px}
-.trip .meta{font-size:13.5px;color:var(--ink2);margin-top:4px}
-.why{margin-top:14px;background:var(--sage);border-radius:16px;padding:12px 14px}
-.why h4,.trade h4{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
-.why h4{color:var(--sage-d)}
-.why li,.trade li{list-style:none;font-size:14px;line-height:1.4;display:flex;gap:8px;margin-top:5px}
-.why li::before{content:"✓";color:var(--sage-d);font-weight:800}
-.trade{margin-top:10px;background:var(--sun-soft);border-radius:16px;padding:12px 14px}
-.trade h4{color:var(--warn)}
-.trade li::before{content:"↔";color:var(--warn);font-weight:800}
-.proof{margin-top:12px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
-.faces{display:flex}
-.faces i{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px;display:block}
-.faces i:first-child{margin-left:0}
-.trip .btn{margin-top:16px;height:50px;font-size:16px}
+.pill.allergy{background:var(--terra-soft);border-color:transparent;color:var(--terra-d)}
+.pill.faith{background:var(--plum-soft);border-color:transparent;color:var(--plum)}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:16px -22px 0;padding:0 22px 2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:0 0 auto;font-size:13px;padding:8px 12px}
+.rcard{display:block;width:100%;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px -18px rgba(30,58,50,.5)}
+.rtop{display:flex;gap:12px;padding:14px 14px 0}
+.thumb{flex:0 0 64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:30px}
+.rtop .t{flex:1;min-width:0}
+.rtop h3{font-size:18px;line-height:1.15}
+.rtop .meta{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.match{flex:0 0 auto;text-align:center;padding-top:2px}
+.match b{font-family:var(--serif);font-size:20px;display:block;line-height:1}
+.match small{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.door{display:flex;gap:8px;align-items:center;margin:12px 14px 0;padding:9px 11px;border-radius:12px;font-size:13px;font-weight:650;line-height:1.3}
+.door.walkin{background:var(--sage);color:var(--sage-d)}
+.door.reservation{background:var(--sun-soft);color:var(--warn)}
+.door.intro,.door.noforeign,.door.minimum{background:var(--terra-soft);color:var(--terra-d)}
+.serves{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.tagc{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:8px;background:#EEF3EC;color:var(--sage-d)}
+.tagc.ask{background:var(--sun-soft);color:var(--warn)}
+.flags{display:flex;flex-wrap:wrap;gap:10px;padding:10px 14px 14px;font-size:12px;color:var(--ink2)}
+.na{margin-top:22px;border:1.5px dashed var(--line);border-radius:20px;padding:4px 14px}
+.na summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.na summary::-webkit-details-marker{display:none}
+.na .row{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.na .row b{display:block;font-size:14px}
+.na .row span{color:var(--ink2);line-height:1.4}
+.fineprint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.4}
 
-/* itinerary */
-.ihero{height:170px;position:relative;margin:0 -22px}
-.ihero svg{position:absolute;inset:0;width:100%;height:100%}
-.ihero .ttl{position:absolute;left:22px;bottom:16px;right:22px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}
-.ihero .ttl h2{color:#fff;margin:0}
-.ihero .ttl div{font-size:13px;font-weight:600;opacity:.95}
-.checks{display:flex;gap:8px;overflow-x:auto;margin:16px -22px 0;padding:0 22px;scrollbar-width:none}
-.checks::-webkit-scrollbar{display:none}
-.check{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.3;max-width:150px}
-.check b{display:block;font-size:15px;font-family:var(--serif)}
-.daytabs{display:flex;gap:8px;overflow-x:auto;margin:18px -22px 4px;padding:0 22px 4px;scrollbar-width:none;position:sticky;top:-4px;background:var(--paper);z-index:5;padding-top:8px}
-.daytabs::-webkit-scrollbar{display:none}
-.daytab{flex:0 0 auto;width:52px;padding:8px 0;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center}
-.daytab small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.05em}
-.daytab b{font-family:var(--serif);font-size:18px}
-.daytab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.daytab.on small{color:#B8C7BE}
-.day{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;scroll-margin-top:84px}
-.dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.dayhead small{font-size:12px;font-weight:700;color:var(--terra);letter-spacing:.06em;text-transform:uppercase}
-.dayhead h3{margin-top:2px}
-.meter{text-align:right;flex:0 0 auto}
-.meter .bars{display:flex;gap:3px;justify-content:flex-end}
-.meter .bars i{width:9px;height:14px;border-radius:3px;background:var(--line)}
-.meter .bars i.on{background:var(--sage-d)}
-.meter.l4 .bars i.on,.meter.l5 .bars i.on{background:var(--terra)}
-.meter.l3 .bars i.on{background:var(--sun)}
-.meter small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.03em}
-.timeline{margin-top:14px;position:relative}
-.item{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:8px 0}
-.item .t{font-size:12.5px;font-weight:700;color:var(--ink2);padding-top:2px}
-.item b{font-size:15px;display:block}
-.item .n{font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
-.item .d{font-size:12px;color:var(--muted);font-weight:600}
-.item.rest{background:var(--sage);border-radius:12px;padding:10px;margin:4px 0;grid-template-columns:36px 1fr}
-.item.anchor b::after{content:"Anchor";font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--terra-soft);color:var(--terra-d);padding:2px 6px;border-radius:6px;margin-left:8px;vertical-align:2px}
-.transit{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:2px 0 2px 56px;position:relative}
-.transit::before{content:"";position:absolute;left:66px;top:-4px;bottom:-4px;border-left:2px dotted var(--line)}
-.transit span{background:var(--card);position:relative;padding:2px 0}
-.note{margin-top:12px;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4;display:flex;gap:8px}
-.note.ok{background:#EEF3EC;color:#3E5D46}
-.note.flag{background:var(--terra-soft);color:var(--terra-d)}
-.swap{margin-top:10px;width:100%;height:44px;border-radius:12px;border:1.5px dashed var(--terra);color:var(--terra-d);font-weight:700;font-size:14px}
-.swap.done{border-style:solid;border-color:var(--sage-d);color:var(--sage-d)}
+/* restaurant detail */
+.rhero{height:150px;margin:0 -22px;position:relative;display:flex;align-items:flex-end;padding:0 22px 16px}
+.rhero .big{position:absolute;right:22px;top:14px;font-size:64px;opacity:.95}
+.rhero h2{color:#fff;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.2)}
+.rhero .m{color:#fff;font-size:13px;font-weight:600;opacity:.95;margin-bottom:2px}
+.doorbig{margin-top:16px;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.doorbig .i{font-size:24px;line-height:1}
+.doorbig b{font-size:15.5px;display:block}
+.doorbig p{font-size:13px;line-height:1.4;margin-top:3px}
+.doorbig.walkin{background:var(--sage);color:#2F5A3B}
+.doorbig.reservation{background:var(--sun-soft);color:#7A4B0A}
+.doorbig.intro,.doorbig.noforeign,.doorbig.minimum{background:var(--terra-soft);color:var(--terra-d)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 14px}
+.li{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35;align-items:flex-start}
+.li:last-child{border-bottom:0}
+.li .s{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.li .s.y{background:var(--sage);color:var(--sage-d)} .li .s.a{background:var(--sun-soft);color:var(--warn)} .li .s.n{background:var(--terra-soft);color:var(--terra-d)}
+.li small{display:block;color:var(--ink2);font-size:12.5px;margin-top:1px}
+.dish{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dish:last-child{border-bottom:0}
+.dish b{font-size:14.5px} .dish small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.dish .ok{font-size:11px;font-weight:800;color:var(--sage-d);white-space:nowrap}
+.flaggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12.5px;line-height:1.3;display:flex;gap:8px;align-items:center}
+.fl.off{opacity:.45;text-decoration:line-through}
 
-/* summary */
-.ring{display:flex;gap:18px;align-items:center;background:var(--ink);color:var(--paper);border-radius:24px;padding:18px;margin-top:16px}
-.ring svg{flex:0 0 92px}
-.ring h3{color:var(--paper);font-size:20px}
-.ring p{font-size:13.5px;color:#C9D3CC;margin-top:4px;line-height:1.4}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin-top:12px}
-.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
-.row:last-child{border-bottom:0}
-.box{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;flex:0 0 26px;font-size:14px;color:#fff;transition:all .15s}
-.row.on .box{background:var(--sage-d);border-color:var(--sage-d)}
-.row .txt{flex:1}
-.row b{font-size:14.5px;display:block}
-.row small{font-size:12.5px;color:var(--ink2)}
-.row.on b{color:var(--muted);text-decoration:line-through}
-.tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:7px;flex:0 0 auto}
-.tag.urgent{background:var(--terra-soft);color:var(--terra-d)}
-.tag.wait{background:var(--paper);color:var(--muted)}
-.tag.booked{background:var(--sage);color:var(--sage-d)}
-.skip{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.skip:last-child{border-bottom:0}
-.skip .x{flex:0 0 26px;height:26px;border-radius:8px;background:var(--sun-soft);display:grid;place-items:center;font-size:13px}
-.skip b{font-size:14.5px}
-.skip p{font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
-.reassure{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2);text-align:center;margin:18px 10px 0;line-height:1.45}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* dietary card */
+.dcard{background:#fff;border-radius:24px;padding:44px 20px 20px;margin-top:16px;border:2px solid var(--ink);position:relative}
+.dcard .lang{position:absolute;right:16px;top:16px;font-size:11px;font-weight:800;letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:4px 8px;border-radius:7px}
+.dcard .loc{font-size:19px;line-height:1.55;font-weight:600;margin-top:6px}
+.dcard .loc li{margin-left:20px;margin-top:2px}
+.dcard .en{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.dcard.full .loc{font-size:24px}
+.disclaim{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.4}
 
-/* sheet & toast */
+/* restaurant dashboard */
+.biz{background:var(--plum)}
+.dash-head{background:var(--ink);color:var(--paper);border-radius:22px;padding:16px;margin-top:12px}
+.dash-head h3{color:var(--paper)}
+.dash-head p{font-size:13px;color:#C9D3CC;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:rgba(247,242,232,.08);border-radius:12px;padding:10px}
+.stat b{font-family:var(--serif);font-size:22px;display:block}
+.stat small{font-size:11px;color:#C9D3CC}
+.guest{padding:12px 0;border-bottom:1px solid var(--line)}
+.guest:last-child{border-bottom:0}
+.guest .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.guest .top span{color:var(--muted);font-weight:600;font-size:12.5px}
+.guest .needs{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);width:100%;font-size:14px}
+.toggle:last-child{border-bottom:0}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:0 0 44px;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on .sw{background:var(--sage-d)} .toggle.on .sw::after{left:21px}
+.radio{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+.radio:last-child{border-bottom:0}
+.radio .o{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:1px;position:relative}
+.radio.on .o{border-color:var(--ink)} .radio.on .o::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink)}
+.radio b{font-size:14.5px;display:block} .radio small{font-size:12.5px;color:var(--ink2);line-height:1.35;display:block;margin-top:2px}
+.radio[disabled]{opacity:.5;cursor:not-allowed}
+.legal{margin-top:10px;border-radius:14px;padding:12px;font-size:12.5px;line-height:1.45}
+.legal.block{background:var(--terra-soft);color:var(--terra-d)}
+.legal.caution{background:var(--sun-soft);color:#7A4B0A}
+.preview{margin-top:12px;font-size:12px;color:var(--muted)}
+
+/* drawer / sheet / toast */
 .scrim{position:absolute;inset:0;background:rgba(20,32,28,.45);z-index:40;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:28px 28px 0 0;padding:10px 22px 30px;z-index:41;animation:up .28s cubic-bezier(.2,.9,.3,1)}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:300px;background:var(--paper);z-index:41;padding:64px 20px 24px;animation:slide .26s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+@keyframes slide{from{transform:translateX(-100%)}}
+.drawer .who{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-weight:700;font-size:20px;margin-bottom:18px}
+.mitem{display:flex;gap:12px;align-items:center;width:100%;padding:13px 10px;border-radius:14px;font-size:15px;font-weight:600}
+.mitem:active{background:var(--line)}
+.mitem .e{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
+.mitem small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.drawer hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:28px 28px 0 0;padding:10px 22px 28px;z-index:41;animation:up .28s cubic-bezier(.2,.9,.3,1);max-height:88%;overflow:auto}
 @keyframes up{from{transform:translateY(100%)}}
 .grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
-.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;font-size:14px;line-height:1.5}
-.msg .link{margin-top:10px;display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:10px}
-.msg .link b{font-size:13.5px;display:block}
-.msg .link small{font-size:12px;color:var(--muted)}
-.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:50;white-space:nowrap;animation:toast 2.4s forwards}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.slot{height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;text-align:center}
+.slot.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.slot[disabled]{opacity:.35;text-decoration:line-through}
+.sends{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:14px;font-size:13px;line-height:1.45;color:var(--ink2)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:50;max-width:330px;text-align:center;animation:toast 2.6s forwards}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -253,12 +255,13 @@ h3{font-size:19px}
 <div class="stage">
   <aside class="blurb">
     <div class="mark"><span id="logoBig"></span>Leeway</div>
-    <p>Answer a few quick questions and get three trip plans that fit you. Each one is already checked for pace, travel time, crowds and budget, and says what it skips and why.</p>
-    <p>Clickable prototype. All results are simulated with sample data.</p>
+    <p>For travelers who travel to eat. Tell Leeway your allergies and religious or cultural food rules, and it finds local restaurants in Italy, France, Japan and Korea that can actually serve you. It also tells you which ones you shouldn't bother walking into.</p>
+    <p>Restaurants get a simple dashboard to show how foreigner-friendly they are, within each country's laws.</p>
+    <p>Clickable prototype. Restaurants are fictional, and all results are simulated.</p>
     <small>OIDD 6540 · Product Management · Andrew C. An</small>
   </aside>
   <div class="phone" id="phone">
-    <div class="statusbar"><span>9:41</span><span class="island"></span><span class="icons">
+    <div class="statusbar" id="statusbar"><span>9:41</span><span class="island"></span><span class="icons">
       <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
       <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="currentColor" fill="none" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".5"/></svg>
     </span></div>
@@ -267,429 +270,535 @@ h3{font-size:19px}
 </div>
 
 <script>
-/* ================= data ================= */
+/* ======================= reference data ======================= */
 const LOGO = (s=28, bg='#1E3A32', wave='#F7F2E8') => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="${bg}"/><circle cx="20" cy="22" r="8" fill="#D8643A"/><rect x="5" y="22" width="30" height="12" fill="${bg}"/><path d="M8 26c4-3 8 3 12 0s8 3 12 0" stroke="${wave}" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
 
-const PARTY = {
-  solo:{label:'Solo', n:1, e:'🧳', desc:'Just me'},
-  couple:{label:'Couple', n:2, e:'💑', desc:'Me + partner'},
-  family:{label:'Family', n:4, e:'👨‍👩‍👧‍👦', desc:'With kids'},
-  friends:{label:'Friends', n:4, e:'🥂', desc:'Group trip'}
+/* Drawn flags (flag emoji don't render on Windows) */
+function FLAG(k, w = 22){
+  const h = Math.round(w * 2 / 3), s = `width="${w}" height="${h}" viewBox="0 0 30 20" style="border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-3px;flex:0 0 auto"`;
+  if (k === 'IT') return `<svg ${s}><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>`;
+  if (k === 'FR') return `<svg ${s}><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>`;
+  if (k === 'JP') return `<svg ${s}><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg>`;
+  return `<svg ${s}><rect width="30" height="20" fill="#fff"/><path d="M10 10a5 5 0 0 1 10 0z" fill="#CD2E3A"/><path d="M10 10a5 5 0 0 0 10 0z" fill="#0047A0"/><circle cx="12.5" cy="10" r="2.5" fill="#CD2E3A"/><circle cx="17.5" cy="10" r="2.5" fill="#0047A0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.2M4.8 5.6l3-2.2M5.6 6.7l3-2.2M22.4 13.3l3 2.2M21.6 14.4l3 2.2M20.8 15.5l3 2.2M4 15.5l3 2.2M22.4 6.7l3-2.2"/></g></svg>`;
+}
+const COUNTRIES = {
+  IT:{name:'Italy', flag:FLAG('IT'), city:'Rome', lang:'Italian', code:'IT', blurb:'Trattorias, Roman-Jewish, pizza'},
+  FR:{name:'France', flag:FLAG('FR'), city:'Paris', lang:'French', code:'FR', blurb:'Bistros, galettes, North African'},
+  JP:{name:'Japan', flag:FLAG('JP'), city:'Kyoto', lang:'Japanese', code:'JA', blurb:'Kaiseki, ramen, temple food'},
+  KR:{name:'Korea', flag:FLAG('KR'), city:'Seoul', lang:'Korean', code:'KO', blurb:'Market stalls, BBQ, temple food'}
 };
-const BUDGETS = [['3–5k',3000,5000],['5–8k',5000,8000],['8–12k',8000,12000],['12k+',12000,99999]];
-const MONTHS = ['Sep','Oct','Nov','Mar','Apr','May'];
-const CITIES = ['Philadelphia (PHL)','New York (JFK/EWR)','Boston (BOS)','Washington (IAD)','Chicago (ORD)','San Francisco (SFO)'];
-const PACES = [
-  {id:'easy', e:'☕', t:'Slow mornings, one big thing', s:'Rest is the point'},
-  {id:'balanced', e:'🚶', t:'A good mix', s:'Busy mornings, easy afternoons'},
-  {id:'full', e:'⚡', t:'Pack it in', s:'I\'ll sleep when I\'m home'}
-];
-const INTERESTS = [['food','🍽️','Food & wine'],['history','🏰','History'],['nature','🥾','Nature & hikes'],['beach','🏖️','Beaches'],['art','🎨','Art & design'],['markets','🧺','Local markets'],['kids','🎠','Kid adventures'],['night','🌙','Nightlife']];
-const MUSTS = ['Walkable base','Pool or beach','Great food scene','One splurge experience','Short flights','Kid-friendly stays'];
-const NOS = ['Long drives','Big crowds','Early starts','Hotel hopping','Tourist traps','Red-eye flights'];
+const LANGS = ['English','Spanish','Mandarin','Korean','Japanese','French','Italian','Arabic','Hindi','Hebrew'];
 
-const TRIPS = [
- {
-  id:'lisbon', name:'Lisbon & the Cascais Coast', country:'Portugal', fit:94, paceLabel:'Easy → Balanced',
-  hero:['#F4C27A','#E8875A','#2F6F8F','#1E4E66','#F8E3B8'], flight:'Direct · 6h 50m', flightPP:750, lodging:230, dailyPP:70,
-  why:['Direct overnight flight; one 6h time change','Only one hotel change all week','Castles, custard tarts and the sea, all walkable or a short train ride','October: about 73°F with the summer crowds gone'],
-  trade:['Skips Porto. It deserves a trip of its own.','Lisbon is steep; we added tuk-tuks for the hilliest stretches'],
-  proof:'Loved by 31 travelers like you this year',
-  hotels:2,
-  days:[
-   {d:'Sat', title:'Arrive & ease in', load:1, items:[
-     {time:'7:05', name:'Land in Lisbon (LIS)', n:'Overnight direct from PHL'},
-     {tr:'🚕', min:25, label:'Taxi to Alfama'},
-     {time:'9:30', name:'Check in · Memmo Alfama', n:'Early check-in requested', rest:true, rn:'Nap time is part of the plan, not a failure.'},
-     {time:'15:30', name:'Stroll Baixa to Praça do Comércio', d:'1.5h', n:'Flat, wide streets. An easy first outing.'},
-     {tr:'🚶', min:8, label:'Walk'},
-     {time:'18:30', name:'Early dinner · Time Out Market', d:'1h', n:'Something for everyone, no reservation needed'}],
-    ok:'Day 1 has just one outing. Arrival days run on fumes.'},
-   {d:'Sun', title:'Castle & old Lisbon', load:3, items:[
-     {tr:'🛺', min:10, label:'Tuk-tuk up the hill'},
-     {time:'10:00', name:'Castelo de São Jorge', d:'2h', n:'Ramparts, peacocks, the best view in the city', anchor:true},
-     {tr:'🚶', min:10, label:'Walk downhill'},
-     {time:'12:30', name:'Lunch · Pateo 13', d:'1h', n:'Grilled sardines on a tiny square'},
-     {time:'14:00', name:'Back at the hotel', rest:true, rn:'2 hours off. Protected.'},
-     {tr:'🚶', min:15, label:'Walk'},
-     {time:'17:30', name:'Sunset at Miradouro da Graça', d:'45m', n:'Locals, guitars, golden light'}],
-    ok:'Skipped the Tram 28 line, which often runs 60+ minutes on Sundays. The tuk-tuk gives the same views.'},
-   {d:'Mon', title:'Sintra palaces', load:5, items:[
-     {tr:'🚆', min:40, label:'Train Rossio → Sintra'},
-     {time:'9:30', name:'Pena Palace (timed entry)', d:'2.5h', n:'The fairytale one. Go early before the tour buses.', anchor:true},
-     {tr:'🚌', min:15, label:'Bus 434 to the village'},
-     {time:'12:30', name:'Lunch · Café Saudade', d:'1h', n:'Try the queijadas'},
-     {tr:'🚶', min:10, label:'Walk'},
-     {time:'14:00', name:'Quinta da Regaleira', d:'1.5h', n:'The initiation well. Lots of steep stairs.'},
-     {tr:'🚆', min:40, label:'Train back to Lisbon'},
-     {time:'17:30', name:'Back in Lisbon', n:'Dinner near the hotel'}],
-    flag:'Your heaviest day: 8 hours out and 1h 45m in transit. Want it lighter?',
-    ok:'Set for a Monday, when Sintra has about a third fewer visitors than on weekends.',
-    lighter:{load:3, items:[
-     {tr:'🚆', min:40, label:'Train Rossio → Sintra'},
-     {time:'9:30', name:'Pena Palace (timed entry)', d:'2.5h', n:'The fairytale one. Go early before the tour buses.', anchor:true},
-     {tr:'🚌', min:15, label:'Bus 434 to the village'},
-     {time:'12:30', name:'Lunch · Café Saudade', d:'1h', n:'Try the queijadas'},
-     {tr:'🚆', min:40, label:'Train back to Lisbon'},
-     {time:'15:00', name:'Pool & downtime', rest:true, rn:'Back by 3pm. Regaleira moves to "next time."'}],
-     ok:'Lighter now: 5.5 hours out and one palace done properly.'}},
-   {d:'Tue', title:'Belém by the river', load:3, items:[
-     {tr:'🚋', min:25, label:'Tram 15 to Belém'},
-     {time:'10:00', name:'Jerónimos Monastery', d:'1h', n:'Book the 10am slot. Lines build by 11.', anchor:true},
-     {tr:'🚶', min:5, label:'Walk'},
-     {time:'11:15', name:'Pastéis de Belém', d:'30m', n:'The original custard tarts, since 1837'},
-     {time:'12:00', name:'Riverside walk & Discoveries Monument', d:'1h', n:'Wide promenade, space to run around'},
-     {tr:'🚋', min:25, label:'Tram back'},
-     {time:'14:00', name:'Rest block', rest:true, rn:'2 hours off. Protected.'},
-     {time:'19:00', name:'Dinner · Cervejaria Ramiro', d:'1.5h', n:'Seafood institution. Arrive by 7.'}],
-    ok:'Two sights, both close together. No backtracking across town.'},
-   {d:'Wed', title:'Down to the coast', load:2, items:[
-     {time:'9:30', name:'Slow breakfast & check out', n:'No alarm today'},
-     {tr:'🚆', min:40, label:'Train Cais do Sodré → Cascais'},
-     {time:'12:00', name:'Check in · Farol Hotel, Cascais', n:'Your only hotel change'},
-     {time:'13:30', name:'Praia da Rainha', d:'2h', n:'Small, calm cove five minutes from the hotel'},
-     {time:'16:00', name:'Hotel pool', rest:true, rn:'Nothing scheduled. On purpose.'},
-     {time:'19:00', name:'Dinner · Mar do Inferno', d:'1.5h', n:'Fresh fish, ocean view'}],
-    ok:'One hotel change for the whole trip.'},
-   {d:'Thu', title:'The coast at your pace', load:2, items:[
-     {time:'9:30', name:'Bike the seaside path to Guincho', d:'2h', n:'Flat, 9 km each way, free city bikes', anchor:true},
-     {time:'12:00', name:'Lunch · Bar do Guincho', d:'1h', n:'Feet-in-the-sand lunch'},
-     {tr:'🚕', min:15, label:'Taxi back'},
-     {time:'14:00', name:'Pool & downtime', rest:true, rn:'3 hours. Read, swim, nap.'},
-     {time:'18:30', name:'Sunset at Boca do Inferno', d:'45m', n:'Waves crashing into sea caves'}],
-    ok:'Morning anchor, free afternoon. Matches your pace.'},
-   {d:'Fri', title:'Fly home rested', load:1, items:[
-     {time:'9:00', name:'Long breakfast', n:'One last pastel de nata'},
-     {tr:'🚗', min:35, label:'Car to LIS'},
-     {time:'13:10', name:'Flight LIS → PHL', n:'Lands 4:35pm. A full weekend to recover before work.'}],
-    ok:'A midday flight home: no 5am alarm.'}
-  ],
-  bookings:[
-   {name:'Flights PHL ⇄ LIS', note:'Fares climb after mid-August', tag:'urgent', done:true},
-   {name:'Memmo Alfama · 4 nights', note:'3 family rooms left for your dates', tag:'urgent'},
-   {name:'Pena Palace timed tickets', note:'Released 30 days ahead', tag:'urgent'},
-   {name:'Farol Hotel, Cascais · 2 nights', note:'Free cancellation until Sep 30', tag:'wait'},
-   {name:'Jerónimos 10am slot', note:'Book about 2 weeks ahead', tag:'wait'},
-   {name:'Dinners', note:'Only Ramiro is busy. Walk in early.', tag:'wait'}
-  ],
-  skips:[
-   ['Porto','3 hours each way. It deserves a trip of its own, and it\'ll still be there.'],
-   ['Tram 28','An hour in line for a 40-minute ride. Your tuk-tuk covers the same views.'],
-   ['Fátima & Óbidos day trip','4+ hours of driving for a weak match with your interests.'],
-   ['Every museum in Lisbon','We kept the two with the biggest payoff for your group. Seeing everything isn\'t the goal.']
-  ]
- },
- {
-  id:'mallorca', name:'Mallorca: Sóller & Palma', country:'Spain', fit:87, paceLabel:'Balanced',
-  hero:['#9AD0E0','#58A9C4','#1F7A8C','#E7C98E','#FFF4DA'], flight:'1 stop · ~11h', flightPP:900, lodging:260, dailyPP:85,
-  why:['Beaches and mountain villages in one place','Sea still warm in October (about 73°F)','One base in Sóller with a short tram to the beach'],
-  trade:['One connection each way (about 11h door to door)','A rental car is handy; drives run 30–45 minutes'],
-  proof:'Loved by 18 travelers like you this year', hotels:2,
-  days:[
-   {d:'Sat', title:'Arrive in Palma', load:2, items:[{time:'11:40', name:'Land in Palma (PMI)', n:'Via Madrid'},{tr:'🚕', min:20, label:'Taxi to old town'},{time:'14:00', name:'Hotel & siesta', rest:true, rn:'Rest first, explore later.'},{time:'18:30', name:'Cathedral & old-town stroll', d:'1.5h', n:'La Seu glows at sunset'}], ok:'One easy evening outing after the flight.'},
-   {d:'Sun', title:'Palma, slowly', load:3, items:[{time:'10:00', name:'Mercat de l\'Olivar', d:'1.5h', n:'Market brunch', anchor:true},{tr:'🚶', min:15, label:'Walk'},{time:'12:30', name:'Bellver Castle', d:'1.5h', n:'A round castle with views over the bay'},{time:'15:00', name:'Beach at Can Pere Antoni', rest:true, rn:'In town, no driving.'}], ok:'Everything is within 15 minutes of the hotel.'},
-   {d:'Mon', title:'Vintage train to Sóller', load:3, items:[{tr:'🚂', min:60, label:'Historic train Palma → Sóller'},{time:'11:00', name:'Check in · Sóller', n:'The one hotel change'},{time:'13:00', name:'Tram to Port de Sóller', d:'2h', n:'Lunch by the water', anchor:true},{time:'16:00', name:'Pool time', rest:true, rn:'Protected.'}], ok:'The scenic train is the transfer: travel time doubles as sightseeing.'},
-   {d:'Tue', title:'Mountain villages', load:4, items:[{tr:'🚗', min:35, label:'Drive to Valldemossa'},{time:'10:00', name:'Valldemossa', d:'2h', n:'Stone lanes and the Chopin cell', anchor:true},{tr:'🚗', min:25, label:'Drive to Deià'},{time:'13:00', name:'Lunch · Deià', d:'1.5h'},{tr:'🚗', min:20, label:'Back to Sóller'}], ok:'Done by 3pm, before the mountain roads get busy.'},
-   {d:'Wed', title:'Beach day', load:1, items:[{time:'10:00', name:'Platja d\'en Repic', d:'All day', n:'Shallow, calm water', rest:true, rn:'Nothing else planned.'}], ok:'A full rest day mid-trip.'},
-   {d:'Thu', title:'Boat to Sa Calobra', load:3, items:[{tr:'⛴️', min:45, label:'Boat from Port de Sóller'},{time:'11:00', name:'Torrent de Pareis gorge', d:'2h', n:'Short, dramatic walk', anchor:true},{tr:'⛴️', min:45, label:'Boat back'},{time:'16:00', name:'Downtime', rest:true, rn:'Protected.'}], ok:'Took the boat instead of a 90-minute hairpin drive.'},
-   {d:'Fri', title:'Fly home', load:1, items:[{tr:'🚗', min:40, label:'Drive to PMI'},{time:'12:30', name:'Flight PMI → PHL', n:'Via Madrid'}], ok:'Return the rental car at the airport.'}
-  ],
-  bookings:[{name:'Flights PHL ⇄ PMI', note:'Via Madrid', tag:'urgent'},{name:'Palma hotel · 2 nights', note:'Old town', tag:'urgent'},{name:'Sóller hotel · 4 nights', note:'With pool', tag:'urgent'},{name:'Rental car · 3 days', note:'Small car for narrow roads', tag:'wait'},{name:'Sóller train tickets', note:'Buy the day before', tag:'wait'}],
-  skips:[['Magaluf & party beaches','Wrong vibe for your group.'],['Driving the whole island','We kept to the northwest so most days have zero or short drives.'],['Caves of Drach','A 75-minute drive each way and big crowds.']]
- },
- {
-  id:'kyoto', name:'Kyoto & Osaka', country:'Japan', fit:71, paceLabel:'Balanced → Full', stretch:true,
-  hero:['#F6D3C4','#E99A8B','#8B5E6B','#4A3B52','#FFF1EA'], flight:'1 stop · ~16h', flightPP:1400, lodging:210, dailyPP:75,
-  why:['Some of the best food and history anywhere','Superb trains; you never need a car','Very safe, easy with kids'],
-  trade:['16h+ of travel and a 13h time change cost you about 2 of your 7 days','Late-October foliage crowds; temple days start early'],
-  proof:'Loved by 12 travelers like you, mostly on 10+ day trips', hotels:2,
-  days:[
-   {d:'Sat', title:'Travel day', load:2, items:[{time:'—', name:'PHL → KIX', n:'~16h with one stop. Land Sunday afternoon.'}], ok:'This day is mostly in the air.'},
-   {d:'Sun', title:'Arrive in Osaka', load:2, items:[{tr:'🚆', min:50, label:'Train to Namba'},{time:'17:00', name:'Hotel & early night', rest:true, rn:'Jet lag will hit hard.'},{time:'19:00', name:'Dotonbori street food', d:'1h', n:'Takoyaki, neon'}], ok:'Kept to one short outing.'},
-   {d:'Mon', title:'Osaka', load:3, items:[{time:'9:00', name:'Osaka Castle', d:'2h', anchor:true},{tr:'🚇', min:20, label:'Metro'},{time:'12:00', name:'Kuromon Market lunch', d:'1h'},{time:'14:00', name:'Rest block', rest:true, rn:'Protected.'}], ok:'Morning only, so you can recover.'},
-   {d:'Tue', title:'To Kyoto', load:4, items:[{tr:'🚆', min:30, label:'Train to Kyoto'},{time:'10:30', name:'Fushimi Inari', d:'2h', n:'Go partway up; the crowds thin out above', anchor:true},{time:'14:00', name:'Check in · Kyoto', rest:true, rn:'2 hours off.'},{time:'18:00', name:'Pontocho dinner', d:'1.5h'}], ok:'Inari at 10:30 on a weekday, not a weekend.'},
-   {d:'Wed', title:'Eastern Kyoto', load:5, items:[{time:'7:30', name:'Kiyomizu-dera', d:'1.5h', n:'Early, before the tour groups', anchor:true},{tr:'🚶', min:20, label:'Walk'},{time:'9:30', name:'Sannenzaka lanes', d:'1.5h'},{tr:'🚶', min:25, label:'Walk'},{time:'12:00', name:'Gion & Yasaka Shrine', d:'1.5h'}], ok:'Clustered sights to save walking.', flag:'An early start, which is on your hard-no list. This day is the trade-off.'},
-   {d:'Thu', title:'Arashiyama', load:3, items:[{tr:'🚆', min:25, label:'Train'},{time:'9:00', name:'Bamboo grove & monkey park', d:'3h', anchor:true},{time:'14:00', name:'Rest', rest:true, rn:'Protected.'}], ok:'Back by lunch.'},
-   {d:'Fri', title:'Fly home', load:2, items:[{tr:'🚆', min:75, label:'Haruka train to KIX'},{time:'11:00', name:'KIX → PHL', n:'Lands the same day, exhausted'}], ok:'Consider adding 3 days. This trip shines at 10.'}
-  ],
-  bookings:[{name:'Flights PHL ⇄ KIX', note:'Book early for October', tag:'urgent'},{name:'Osaka hotel · 2 nights', tag:'urgent', note:'Namba'},{name:'Kyoto ryokan · 3 nights', note:'Sells out for foliage season', tag:'urgent'},{name:'Train passes', note:'Buy on arrival', tag:'wait'}],
-  skips:[['Tokyo','Not in 7 days. Seriously.'],['Nara day trip','Lovely, but it would make three full days in a row.'],['Universal Studios','A full day of queues; save it for a longer trip.']]
- }
+const ALLERGIES = [
+  ['peanut','🥜','Peanuts'],['treenut','🌰','Tree nuts'],['shellfish','🦐','Shellfish'],['fish','🐟','Fish'],['gluten','🌾','Gluten / wheat'],
+  ['dairy','🥛','Dairy'],['egg','🥚','Egg'],['soy','🫘','Soy'],['sesame','⚪','Sesame']
+];
+const FAITH = [
+  ['halal','☪️','Halal'],['kosher','✡️','Kosher'],['nobeef','🕉️','Hindu · no beef'],['jain','🙏','Jain'],['buddhist','☸️','Buddhist vegetarian'],
+  ['nopork','🚫','No pork'],['noalcohol','🍷','No alcohol (incl. cooking)'],['veg','🥗','Vegetarian'],['vegan','🌱','Vegan']
+];
+const LABEL = Object.fromEntries([...ALLERGIES,...FAITH].map(x => [x[0], x[2]]));
+const CRAVINGS = [['classic','🍝','Local classics','What locals grew up on'],['street','🥟','Street & market food','Fast, cheap, standing up'],['family','👵','Family-run','Small, old, personal'],['splurge','✨','One big splurge','Tasting menu night'],['plant','🥬','Plant-forward','Veg at the center'],['late','🌙','Late-night','After 10pm']];
+
+/* Dietary-card phrases (prototype translations; verify before real use) */
+const T = {
+  IT:{head:'Ho un\'allergia grave a:', avoid:'Evito questi alimenti:', foot:'Anche tracce o contaminazione possono farmi stare molto male. Grazie!', rules:'Inoltre:',
+    peanut:'arachidi', treenut:'frutta a guscio (noci, mandorle, nocciole)', shellfish:'crostacei e molluschi', fish:'pesce', gluten:'glutine (grano)', dairy:'latte e latticini', egg:'uova', soy:'soia', sesame:'sesamo',
+    halal:'Mangio halal: niente maiale, niente alcol, solo carne halal.', kosher:'Mangio kosher: niente maiale, niente frutti di mare, niente carne con latticini.', nobeef:'Non mangio manzo.', jain:'Dieta giainista: niente carne, pesce, uova, né radici (cipolla, aglio, patate).', buddhist:'Vegetariano buddhista: niente carne né pesce, niente aglio né cipolla.', nopork:'Niente maiale (né strutto né brodo di maiale).', noalcohol:'Niente alcol, anche in cottura.', veg:'Sono vegetariano: niente carne né pesce (nemmeno nel brodo).', vegan:'Sono vegano: niente prodotti animali (carne, pesce, uova, latticini, miele).'},
+  FR:{head:'J\'ai une allergie grave à :', avoid:'J\'évite ces aliments :', foot:'Même des traces ou une contamination croisée peuvent me rendre très malade. Merci !', rules:'Aussi :',
+    peanut:'arachides (cacahuètes)', treenut:'fruits à coque (noix, amandes, noisettes)', shellfish:'crustacés et mollusques', fish:'poisson', gluten:'gluten (blé)', dairy:'lait et produits laitiers', egg:'œufs', soy:'soja', sesame:'sésame',
+    halal:'Je mange halal : pas de porc, pas d\'alcool, uniquement de la viande halal.', kosher:'Je mange casher : pas de porc, pas de fruits de mer, pas de viande avec des produits laitiers.', nobeef:'Je ne mange pas de bœuf.', jain:'Régime jaïn : ni viande, ni poisson, ni œufs, ni légumes-racines (oignon, ail, pomme de terre).', buddhist:'Végétarien bouddhiste : ni viande ni poisson, ni ail ni oignon.', nopork:'Pas de porc (ni saindoux, ni bouillon de porc).', noalcohol:'Pas d\'alcool, même dans la cuisson.', veg:'Je suis végétarien : ni viande ni poisson (bouillon compris).', vegan:'Je suis végane : aucun produit animal (viande, poisson, œufs, lait, miel).'},
+  JP:{head:'以下の食品に重度のアレルギーがあります：', avoid:'次の食品は避けています：', foot:'少量や調理器具からの混入でも重い症状が出ます。よろしくお願いします。', rules:'また：',
+    peanut:'ピーナッツ（落花生）', treenut:'ナッツ類（くるみ・アーモンドなど）', shellfish:'甲殻類・貝類（えび・かに・貝）', fish:'魚', gluten:'小麦（グルテン）', dairy:'乳製品', egg:'卵', soy:'大豆（醤油を含む）', sesame:'ごま',
+    halal:'ハラール食です：豚肉・アルコール不可、肉はハラールのみ。', kosher:'コーシャ食です：豚肉・甲殻類や貝類は不可、肉と乳製品の組み合わせも不可。', nobeef:'牛肉は食べられません。', jain:'ジャイナ教の食事です：肉・魚・卵・根菜（玉ねぎ・にんにく・じゃがいも）は不可。', buddhist:'仏教の菜食です：肉・魚、にんにく・玉ねぎなどは不可。', nopork:'豚肉（ラード・豚骨スープを含む）は不可です。', noalcohol:'アルコールは調理用も含めて不可です。', veg:'ベジタリアンです：肉・魚（だしを含む）は不可。', vegan:'ヴィーガンです：肉・魚・卵・乳製品・はちみつは不可。'},
+  KR:{head:'다음 음식에 심한 알레르기가 있습니다:', avoid:'다음 음식은 피하고 있습니다:', foot:'소량이나 교차오염으로도 위험할 수 있습니다. 감사합니다.', rules:'그리고:',
+    peanut:'땅콩', treenut:'견과류 (호두, 아몬드 등)', shellfish:'갑각류·조개류 (새우, 게, 조개)', fish:'생선', gluten:'밀 (글루텐)', dairy:'유제품', egg:'달걀', soy:'대두 (간장 포함)', sesame:'참깨 (참기름 포함)',
+    halal:'할랄 음식만 먹습니다: 돼지고기와 술은 안 되고, 고기는 할랄만 가능합니다.', kosher:'코셔 음식만 먹습니다: 돼지고기, 갑각류·조개류, 고기와 유제품을 함께 먹지 않습니다.', nobeef:'소고기를 먹지 않습니다.', jain:'자이나교 식단입니다: 고기, 생선, 달걀, 뿌리채소(양파, 마늘, 감자)를 먹지 않습니다.', buddhist:'불교 채식입니다: 고기, 생선, 마늘, 양파를 먹지 않습니다.', nopork:'돼지고기(라드, 돼지 육수 포함)를 먹지 않습니다.', noalcohol:'술은 요리용을 포함해 먹지 않습니다.', veg:'채식주의자입니다: 고기와 생선(육수 포함)을 먹지 않습니다.', vegan:'비건입니다: 고기, 생선, 달걀, 유제품, 꿀을 먹지 않습니다.'}
+};
+const EN = {halal:'I eat halal: no pork, no alcohol, halal meat only.', kosher:'I keep kosher: no pork, no shellfish, no meat with dairy.', nobeef:'I don\'t eat beef.', jain:'Jain diet: no meat, fish, eggs or root vegetables (onion, garlic, potato).', buddhist:'Buddhist vegetarian: no meat or fish, no garlic or onion.', nopork:'No pork (including lard and pork broth).', noalcohol:'No alcohol, including in cooking.', veg:'Vegetarian: no meat or fish (including broth).', vegan:'Vegan: no animal products (meat, fish, eggs, dairy, honey).'};
+
+/* Door policies */
+const DOOR = {
+  walkin:{i:'🚪', t:'Walk-ins welcome', d:'Just show up. Expect a short wait at peak times.'},
+  reservation:{i:'📅', t:'Reservation only. Don\'t try to walk in.', d:'Walk-ins are turned away, even when tables look empty.'},
+  minimum:{i:'👥', t:'2-person minimum', d:'Solo diners aren\'t seated. That\'s the house rule for everyone, not about you.'},
+  intro:{i:'🤝', t:'Introduction only (ichigen-san okotowari)', d:'Takes first-time guests only through a regular or a hotel concierge. Leeway can\'t book it.'},
+  noforeign:{i:'⛔', t:'Not accepting foreign visitors', d:'The restaurant\'s stated policy. Leeway won\'t send you here.'}
+};
+const LEGAL = {
+  IT:{allowed:false, text:'Not available in Italy. Refusing service because of national origin is prohibited discrimination under Italian law (D.Lgs. 286/1998, art. 43). Use reservation, language or capacity rules that apply to every guest instead.'},
+  FR:{allowed:false, text:'Not available in France. Refusing service because of national origin is a criminal offense (Code pénal, arts. 225-1 and 225-2). Use reservation, language or capacity rules that apply to every guest instead.'},
+  JP:{allowed:true, text:'Permitted in Japan, but not recommended. No national law bans it, but courts have awarded damages to refused foreign guests (e.g., the Otaru onsen case, Sapporo District Court, 2002). A reservation-only or "Japanese-language service only" policy is often the better fit.'},
+  KR:{allowed:true, text:'Permitted in Korea, but not recommended. Korea has no comprehensive anti-discrimination law, but the National Human Rights Commission of Korea has found "no foreigners" policies discriminatory. A reservation-only or language-service policy is often the better fit.'}
+};
+
+/* Service flags */
+const FLAGS = {
+  menuLangs:'🌐', englishStaff:'🗣️ English-speaking staff', allergenMenu:'📋 Allergen menu', pictureMenu:'📷 Picture menu',
+  foreignCards:'💳 Takes foreign cards', cashOnly:'💴 Cash only', bookAbroad:'📲 Books online from abroad', localPhone:'☎️ Local phone needed to book', deposit:'🔒 Deposit for no-shows', translatorTablet:'📱 Translation tablet'
+};
+
+/* Fictional restaurants. can: 2 = certified / dedicated, 1 = on request / ask, 0 = can't. Unlisted allergens default to 1, unlisted faith rules to 0. */
+const R = [
+ // ---------- Rome ----------
+ {id:'lina', c:'IT', name:'Trattoria Nonna Lina', cuisine:'Roman trattoria', area:'Trastevere', price:'€€', e:'🍝', color:'#C9653E', door:'walkin', taste:['classic','family'],
+  langs:['Italian','English'], flags:['englishStaff','allergenMenu','foreignCards'],
+  can:{veg:2, nobeef:1, nopork:1, noalcohol:1, fish:1, shellfish:1, gluten:1, egg:0},
+  notes:{gluten:'Gluten-free pasta cooked in separate water', egg:'Fresh pasta and carbonara are egg-based', nopork:'Amatriciana and carbonara use guanciale; cacio e pepe doesn\'t'},
+  dishes:[['Cacio e pepe','Pecorino, black pepper',['veg','nopork','nobeef','noalcohol']],['Carciofi alla romana','Braised artichokes, mint',['veg','vegan','nopork','nobeef','gluten']],['Saltimbocca','Veal, sage, prosciutto',[]]]},
+ {id:'portico', c:'IT', name:'Taverna del Portico', cuisine:'Roman-Jewish · kosher certified', area:'Jewish Ghetto', price:'€€', e:'🥬', color:'#5E7F4F', door:'reservation', taste:['classic','family'],
+  langs:['Italian','English','Hebrew','French'], flags:['englishStaff','allergenMenu','foreignCards','bookAbroad'],
+  can:{kosher:2, halal:1, nopork:2, noalcohol:1, shellfish:2, dairy:2, veg:1, nobeef:1},
+  notes:{kosher:'Certified kosher (meat kitchen); closed Friday evening and Saturday', shellfish:'No shellfish on premises', dairy:'Meat kitchen: no dairy anywhere', halal:'No pork or shellfish; meat is kosher, not halal-certified'},
+  dishes:[['Carciofi alla giudia','Twice-fried whole artichoke',['veg','vegan','kosher','halal','nopork','dairy','nobeef']],['Concia di zucchine','Marinated fried zucchini',['veg','vegan','kosher','nopork','dairy']],['Abbacchio','Roast lamb, rosemary',['kosher','nopork','dairy','nobeef']]]},
+ {id:'celeste', c:'IT', name:'Forno Celeste', cuisine:'Pizza al taglio · 100% gluten-free', area:'Prati', price:'€', e:'🍕', color:'#D9A441', door:'walkin', taste:['street','plant'],
+  langs:['Italian','English','Spanish'], flags:['allergenMenu','pictureMenu','foreignCards'],
+  can:{gluten:2, veg:2, vegan:1, nopork:1, nobeef:1, noalcohol:2, dairy:1, peanut:2, treenut:1},
+  notes:{gluten:'Dedicated gluten-free kitchen (certified by the Italian celiac association)', vegan:'Two vegan slices daily', dairy:'Vegan cheese available on request'},
+  dishes:[['Patate e rosmarino','Potato, rosemary, olive oil',['veg','vegan','gluten','dairy','nopork','nobeef','halal','kosher']],['Margherita','Tomato, fior di latte, basil',['veg','gluten','nopork','nobeef']],['Funghi e tartufo','Mushroom, truffle cream',['veg','gluten','nopork']]]},
+ {id:'aurelia', c:'IT', name:'Aurelia', cuisine:'Modern Italian tasting menu', area:'Monti', price:'€€€€', e:'✨', color:'#7B5A8A', door:'reservation', taste:['splurge'],
+  langs:['Italian','English','French','Japanese','Korean','Mandarin'], flags:['englishStaff','allergenMenu','foreignCards','bookAbroad','deposit'],
+  can:{veg:2, vegan:2, halal:1, kosher:0, nobeef:2, nopork:2, noalcohol:2, jain:1, buddhist:1, shellfish:1, gluten:1, dairy:1, egg:1, treenut:1},
+  notes:{halal:'Halal-sourced meat with 72 hours\' notice', jain:'Root-free tasting menu with 72 hours\' notice', noalcohol:'Alcohol-free pairing available'},
+  dishes:[['Garden tasting menu','9 courses, vegetables from Lazio',['veg','vegan','nopork','nobeef','noalcohol']],['Spigola al sale','Salt-baked sea bass',['nopork','nobeef']]]},
+ {id:'bar78', c:'IT', name:'Supplì 78', cuisine:'Fried street snacks', area:'Testaccio', price:'€', e:'🧆', color:'#B5763A', door:'walkin', taste:['street','late'],
+  langs:['Italian'], flags:['cashOnly','pictureMenu'],
+  can:{veg:1, nopork:1, gluten:0, egg:0, dairy:0},
+  notes:{gluten:'Shared fryer, breadcrumbs on everything', egg:'Egg wash on every supplì'},
+  dishes:[['Supplì classico','Fried rice ball, tomato, mozzarella',['veg','nopork','nobeef']],['Fiori di zucca','Fried zucchini flowers, anchovy',['nopork']]]},
+ // ---------- Paris ----------
+ {id:'comptoir', c:'FR', name:'Le Petit Comptoir', cuisine:'Neighborhood bistro', area:'11e arr.', price:'€€', e:'🥖', color:'#9C4A3C', door:'reservation', taste:['classic','family'],
+  langs:['French','English'], flags:['englishStaff','allergenMenu','foreignCards','bookAbroad'],
+  can:{veg:1, nobeef:1, nopork:1, noalcohol:1, gluten:1, shellfish:1, dairy:0},
+  notes:{dairy:'Butter in almost every sauce', noalcohol:'Several sauces are wine-based; the kitchen will flag them'},
+  dishes:[['Œuf mayonnaise','Classic bistro starter',['veg','nopork','nobeef','gluten','noalcohol']],['Poulet rôti','Roast chicken, jus, frites',['nopork','nobeef','gluten']],['Steak frites','Bavette, shallot butter',['nopork']]]},
+ {id:'saida', c:'FR', name:'Maison Saïda', cuisine:'North African · halal certified', area:'Belleville', price:'€€', e:'🍲', color:'#C17A32', door:'walkin', taste:['family','classic'],
+  langs:['French','Arabic','English'], flags:['englishStaff','foreignCards','pictureMenu'],
+  can:{halal:2, nopork:2, noalcohol:2, nobeef:1, veg:2, vegan:1, gluten:1, peanut:1},
+  notes:{halal:'Halal-certified meat; no alcohol served or used', gluten:'Couscous is wheat; rice available', vegan:'Vegetable tagine is vegan'},
+  dishes:[['Tagine de légumes','Seven-vegetable tagine',['veg','vegan','halal','nopork','noalcohol','nobeef','kosher']],['Couscous agneau','Lamb, merguez, broth',['halal','nopork','noalcohol','nobeef']],['Pastilla au poulet','Chicken, almond, cinnamon',['halal','nopork','noalcohol','nobeef']]]},
+ {id:'jeanne', c:'FR', name:'Atelier Jeanne', cuisine:'Seasonal tasting menu', area:'Le Marais', price:'€€€€', e:'🍷', color:'#5A4A7A', door:'reservation', taste:['splurge','plant'],
+  langs:['French','English','Japanese','Korean'], flags:['englishStaff','allergenMenu','foreignCards','bookAbroad','deposit'],
+  can:{veg:2, vegan:2, nobeef:2, nopork:2, noalcohol:2, halal:1, buddhist:1, jain:1, gluten:2, dairy:1, shellfish:1, treenut:1, egg:1},
+  notes:{gluten:'Fully gluten-free menu on request', halal:'Halal meat with 48 hours\' notice'},
+  dishes:[['Menu végétal','8 courses, all vegetable',['veg','vegan','nopork','nobeef','noalcohol','gluten']],['Pigeon, betterave','Roast pigeon, beetroot',['nopork','nobeef']]]},
+ {id:'breizh', c:'FR', name:'Crêperie Ty Breizh', cuisine:'Breton galettes', area:'Montparnasse', price:'€', e:'🥞', color:'#6F8A9E', door:'walkin', taste:['family','street'],
+  langs:['French','English'], flags:['allergenMenu','foreignCards'],
+  can:{gluten:1, veg:2, nopork:1, nobeef:2, noalcohol:1, halal:0, egg:0, dairy:0},
+  notes:{gluten:'Buckwheat galettes are wheat-free, but they share a griddle with the sweet crêpes', egg:'Egg in batter and fillings'},
+  dishes:[['Galette complète','Ham, egg, emmental',['nobeef']],['Galette forestière','Mushroom, cream, chives',['veg','nopork','nobeef']]]},
+ {id:'verdure', c:'FR', name:'Verdure', cuisine:'Vegan bistro', area:'Canal Saint-Martin', price:'€€', e:'🌱', color:'#4F7A5A', door:'walkin', taste:['plant','late'],
+  langs:['French','English','Spanish'], flags:['englishStaff','allergenMenu','foreignCards'],
+  can:{vegan:2, veg:2, halal:2, kosher:1, nobeef:2, nopork:2, jain:1, buddhist:1, noalcohol:1, dairy:2, egg:2, shellfish:2, fish:2, treenut:1, soy:1},
+  notes:{jain:'Root-free plates marked on the menu', buddhist:'Can drop garlic and onion on most plates', treenut:'Cashew used in sauces: ask'},
+  dishes:[['Céleri rôti','Whole roast celeriac, miso',['veg','vegan','halal','nopork','nobeef','dairy','egg']],['Tarte fine aux poireaux','Leek tart',['veg','vegan','dairy','egg','nopork']]]},
+ // ---------- Kyoto ----------
+ {id:'shun', c:'JP', name:'Gion Kaiseki Shun', cuisine:'Kaiseki', area:'Gion', price:'¥¥¥¥', e:'🍱', color:'#7A4E4E', door:'intro', taste:['splurge','classic'],
+  langs:['Japanese'], flags:['cashOnly'], can:{veg:0, gluten:0, soy:0, fish:0},
+  dishes:[]},
+ {id:'koji', c:'JP', name:'Ramen Kōji', cuisine:'Tonkotsu ramen', area:'Kawaramachi', price:'¥', e:'🍜', color:'#B4572E', door:'walkin', taste:['street','late'],
+  langs:['Japanese','English','Mandarin','Korean'], flags:['pictureMenu','foreignCards','translatorTablet'],
+  can:{nopork:1, halal:0, veg:1, vegan:1, nobeef:2, gluten:0, egg:1, sesame:1, soy:0},
+  notes:{nopork:'Main broth is pork-bone; the vegan shoyu bowl has its own pot', vegan:'Vegan shoyu ramen, separate pot', gluten:'Wheat noodles only'},
+  dishes:[['Tonkotsu ramen','Pork-bone broth, chashu',['nobeef']],['Vegan shoyu ramen','Kombu and shiitake broth',['veg','vegan','nopork','nobeef','noalcohol']]]},
+ {id:'nishiki', c:'JP', name:'Nishiki Shōjin Kitchen', cuisine:'Shōjin ryōri · temple food', area:'Nishiki Market', price:'¥¥', e:'🥢', color:'#6E7F52', door:'reservation', taste:['plant','classic','family'],
+  langs:['Japanese','English'], flags:['englishStaff','allergenMenu','foreignCards','bookAbroad'],
+  can:{buddhist:2, veg:2, vegan:2, halal:1, kosher:1, nobeef:2, nopork:2, jain:1, noalcohol:1, fish:2, shellfish:2, egg:2, dairy:2, sesame:1, soy:0, gluten:1},
+  notes:{buddhist:'Traditional temple cooking: no meat, fish, garlic or onion', soy:'Tofu and yuba are the heart of the menu', halal:'Plant-only, but mirin (cooking sake) is used; alcohol-free version on request', noalcohol:'Mirin-free version with 1 day\'s notice'},
+  dishes:[['Goma-dōfu','Sesame tofu, wasabi',['veg','vegan','buddhist','nopork','nobeef','halal','kosher','dairy','egg']],['Seasonal shōjin set','7 small plates, rice, miso',['veg','vegan','buddhist','nopork','nobeef','dairy','egg']]]},
+ {id:'kawabata', c:'JP', name:'Sushi Kawabata', cuisine:'Edomae sushi counter', area:'Pontochō', price:'¥¥¥¥', e:'🍣', color:'#2F5D73', door:'reservation', taste:['splurge','classic'],
+  langs:['Japanese'], flags:['localPhone','deposit','cashOnly'],
+  can:{nopork:2, nobeef:2, halal:1, noalcohol:1, shellfish:1, gluten:1, veg:0, vegan:0, fish:0},
+  notes:{shellfish:'Chef will skip shellfish, but it\'s handled at the same counter', gluten:'Tamari instead of soy sauce on request', halal:'No meat served; vinegar rice may contain sake'},
+  dishes:[['Omakase (15 pieces)','Seasonal fish, chef\'s choice',['nopork','nobeef']]]},
+ {id:'hana', c:'JP', name:'Kyoto Hana Gyoza', cuisine:'Gyoza · Muslim-friendly', area:'Kyoto Station', price:'¥', e:'🥟', color:'#A6784A', door:'walkin', taste:['street','family'],
+  langs:['Japanese','English','Arabic','Mandarin'], flags:['englishStaff','pictureMenu','foreignCards'],
+  can:{halal:2, nopork:2, noalcohol:2, nobeef:1, veg:1, gluten:0, soy:0},
+  notes:{halal:'Halal-certified chicken and beef; no alcohol in the kitchen; prayer space', veg:'Vegetable gyoza available'},
+  dishes:[['Chicken gyoza','Pan-fried, halal chicken',['halal','nopork','noalcohol','nobeef']],['Vegetable gyoza','Cabbage, shiitake, chive',['veg','halal','nopork','noalcohol','nobeef']]]},
+ {id:'tsuru', c:'JP', name:'Izakaya Tsuru', cuisine:'Neighborhood izakaya', area:'Shijō', price:'¥¥', e:'🏮', color:'#8A3B3B', door:'noforeign', taste:['late','classic'], langs:['Japanese'], flags:['cashOnly'], can:{}, dishes:[]},
+ // ---------- Seoul ----------
+ {id:'halmeoni', c:'KR', name:'Halmeoni Bindaetteok', cuisine:'Market stall · mung-bean pancakes', area:'Jongno market', price:'₩', e:'🥘', color:'#B06A2E', door:'walkin', taste:['street','family','late'],
+  langs:['Korean'], flags:['pictureMenu','foreignCards'],
+  can:{veg:1, nopork:1, nobeef:2, gluten:1, egg:1, halal:0, sesame:0},
+  notes:{nopork:'Classic bindaetteok has pork; ask for the kimchi-only version', sesame:'Sesame oil in nearly everything', gluten:'Mung-bean batter, but shared fryer'},
+  dishes:[['Kimchi bindaetteok','Mung-bean pancake, kimchi',['veg','nobeef','nopork']],['Mayak gimbap','Mini rice rolls',['nobeef']]]},
+ {id:'hanok', c:'KR', name:'Hanok Table', cuisine:'Modern Korean tasting', area:'Bukchon', price:'₩₩₩₩', e:'🏯', color:'#5B4A6E', door:'reservation', taste:['splurge','classic'],
+  langs:['Korean','English','Japanese','Mandarin'], flags:['englishStaff','allergenMenu','foreignCards','localPhone','deposit'],
+  can:{veg:2, vegan:1, halal:1, nobeef:2, nopork:2, noalcohol:2, buddhist:1, shellfish:1, sesame:1, gluten:1, soy:1},
+  notes:{halal:'Halal-sourced beef with 3 days\' notice', localPhone:'Books through a Korean app; Leeway books for you'},
+  dishes:[['Seasonal tasting','10 courses, temple-to-royal',['nopork','nobeef']],['Vegetable tasting','10 courses',['veg','nopork','nobeef','noalcohol']]]},
+ {id:'salam', c:'KR', name:'Salam Bapsang', cuisine:'Korean home cooking · halal certified', area:'Itaewon', price:'₩₩', e:'🍚', color:'#3F7A6E', door:'walkin', taste:['family','classic'],
+  langs:['Korean','English','Arabic'], flags:['englishStaff','pictureMenu','foreignCards'],
+  can:{halal:2, nopork:2, noalcohol:2, nobeef:1, veg:1, gluten:1, sesame:1},
+  notes:{halal:'Certified by the Korea Muslim Federation; no alcohol served', veg:'Vegetable bibimbap made without fish sauce'},
+  dishes:[['Halal bulgogi','Marinated beef, rice, banchan',['halal','nopork','noalcohol']],['Dolsot bibimbap','Stone-pot rice, vegetables, egg',['veg','halal','nopork','noalcohol','nobeef']]]},
+ {id:'sutbul', c:'KR', name:'Sutbul Gogi', cuisine:'Charcoal Korean BBQ', area:'Mapo', price:'₩₩', e:'🔥', color:'#9A3F2F', door:'minimum', taste:['late','classic'],
+  langs:['Korean','English'], flags:['englishStaff','pictureMenu','foreignCards'],
+  can:{nobeef:1, nopork:1, halal:0, veg:0, gluten:1},
+  notes:{nopork:'Pork belly is the specialty; beef also served', veg:'Meat-only menu'},
+  dishes:[['Samgyeopsal','Pork belly, charcoal grill',['nobeef']],['Hanwoo galbi','Korean beef short rib',['nopork']]]},
+ {id:'jangdok', c:'KR', name:'Jangdok Temple Kitchen', cuisine:'Korean temple food', area:'Insadong', price:'₩₩', e:'🪷', color:'#7A8A56', door:'reservation', taste:['plant','family'],
+  langs:['Korean','English','Japanese'], flags:['englishStaff','allergenMenu','foreignCards','bookAbroad'],
+  can:{buddhist:2, veg:2, vegan:2, jain:1, halal:1, kosher:1, nobeef:2, nopork:2, noalcohol:2, fish:2, shellfish:2, egg:2, dairy:2, soy:0, sesame:0},
+  notes:{buddhist:'No meat, fish or the five pungent vegetables', jain:'Root-free plates on request', soy:'Fermented soy (jang) in most dishes', sesame:'Sesame oil throughout'},
+  dishes:[['Temple set','Doenjang stew, namul, lotus rice',['veg','vegan','buddhist','nopork','nobeef','halal','noalcohol','fish','shellfish']],['Lotus-leaf rice','Steamed rice, nuts, jujube',['veg','vegan','buddhist','nopork','nobeef']]]},
+ {id:'bamgil', c:'KR', name:'Pojangmacha Bamgil', cuisine:'Late-night tent bar', area:'Euljiro', price:'₩', e:'🍢', color:'#6A3A3A', door:'noforeign', taste:['late','street'], langs:['Korean'], flags:['cashOnly'], can:{}, dishes:[]}
 ];
 
-/* ================= state ================= */
-const fresh = () => ({days:7, month:'Oct', budget:'5–8k', party:'family', from:CITIES[0], pace:null, interests:[], musts:[], nos:[], q:0, trip:null, lighter:{}, booked:{}, stack:[]});
+/* Neighborhood positions (km, rough city grid) and traveler bases */
+const AREAS = {
+  IT:{'Centro Storico':[0,0], 'Trastevere':[-0.5,-1.3], 'Jewish Ghetto':[0.1,-0.6], 'Prati':[-1.0,1.3], 'Monti':[1.4,-0.4], 'Testaccio':[0,-2.6], 'Termini':[2.2,0]},
+  FR:{'Le Marais':[0,0], 'Saint-Germain':[-1.5,-1.0], 'Montmartre':[-0.8,2.8], '11e arr.':[1.5,0.2], 'Belleville':[2.2,1.2], 'Montparnasse':[-1.8,-2.2], 'Canal Saint-Martin':[1.0,1.2]},
+  JP:{'Gion':[0,0], 'Kawaramachi':[-0.6,0.1], 'Kyoto Station':[-1.2,-2.8], 'Nishiki Market':[-1.0,0.2], 'Pontochō':[-0.4,0.1], 'Shijō':[-0.9,0]},
+  KR:{'Myeong-dong':[0,0], 'Insadong':[0.3,1.1], 'Hongdae':[-5.5,0.5], 'Jongno market':[1.6,1.0], 'Bukchon':[0.4,1.8], 'Itaewon':[1.0,-2.8], 'Mapo':[-4.0,-0.8], 'Euljiro':[0.8,0.3]}
+};
+const BASES = {IT:['Centro Storico','Trastevere','Termini'], FR:['Le Marais','Saint-Germain','Montmartre'], JP:['Gion','Kawaramachi','Kyoto Station'], KR:['Myeong-dong','Insadong','Hongdae']};
+/* Dinner service: [opens, last order]. Times past midnight are written as 24+ hours. */
+const HOURS = {lina:['19:00','23:00'], portico:['19:00','22:30'], celeste:['11:00','22:00'], aurelia:['19:30','22:00'], bar78:['11:00','25:00'],
+  comptoir:['19:00','22:30'], saida:['12:00','23:00'], jeanne:['19:30','21:30'], breizh:['11:30','22:30'], verdure:['18:30','23:30'],
+  shun:['18:00','20:00'], koji:['11:00','26:00'], nishiki:['11:30','20:30'], kawabata:['18:00','21:00'], hana:['11:00','22:00'], tsuru:['17:00','23:00'],
+  halmeoni:['10:00','23:00'], hanok:['18:00','21:30'], salam:['11:00','22:00'], sutbul:['16:00','26:00'], jangdok:['11:30','20:30'], bamgil:['19:00','27:00']};
+R.forEach(r => r.hours = HOURS[r.id]);
+const DINNERS = [['18:00','🌇','Early','18:00'],['19:30','🍽️','Usual','19:30'],['21:30','🌙','Late','21:30'],['22:30','🦉','Very late','22:30']];
+const WALKS = [[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min'],[0,'Any distance']];
+const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60 + m; };
+const clock = t => { const m = toMin(t) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
+const getThere = r => { const w = walkMin(r); return w > 30 ? `🚇 ~${Math.round(w / 3) + 6} min by transit` : `🚶 ${w} min walk`; };
+function walkMin(r){ const a = AREAS[r.c][S.base] || [0,0], b = AREAS[r.c][r.area] || [0,0]; return Math.max(3, Math.round(Math.hypot(a[0]-b[0], a[1]-b[1]) * 14)); }
+
+/* ======================= state ======================= */
+const fresh = () => ({country:'JP', base:'Gion', walk:20, dinner:'19:30', liveLoc:true, lang:'English', party:2, allergies:[], severe:true, faith:[], cravings:[], filter:'all', rid:null, requested:{}, stack:[], cardFull:false,
+  biz:{country:'JP', door:'reservation', flags:{menuLangs:true, englishStaff:false, allergenMenu:true, pictureMenu:true, foreignCards:true, bookAbroad:true, translatorTablet:false}}});
 let S = fresh();
 const app = document.getElementById('app');
 document.getElementById('logoBig').innerHTML = LOGO(40);
 
-/* ================= helpers ================= */
+/* ======================= logic ======================= */
 const $ = s => app.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const trip = () => TRIPS.find(t => t.id === S.trip);
-const party = () => PARTY[S.party];
-function cost(t){ const n = party().n, nights = S.days - 1; return Math.round((t.flightPP*n + t.lodging*nights + t.dailyPP*n*S.days)/100)*100; }
-const money = v => '$' + v.toLocaleString('en-US');
-function budgetCheck(t){ const b = BUDGETS.find(x => x[0] === S.budget), c = cost(t);
-  if (c > b[2]) return {ok:false, text:`About ${money(c - b[2])} over your $${S.budget}`};
-  return {ok:true, text:`${money(c)} · within your $${S.budget}`}; }
-function daysOf(t){ return t.days.map((d,i) => (S.lighter[t.id+i] && d.lighter) ? {...d, ...d.lighter, flag:null, swapped:true} : d); }
-function transitMin(day){ return day.items.reduce((a,x) => a + (x.tr ? x.min : 0), 0); }
-const fmtMin = m => m >= 60 ? `${Math.floor(m/60)}h ${m%60 ? (m%60)+'m' : ''}`.trim() : `${m}m`;
-const loadWord = l => ['','Easy','Easy','Balanced','Busy','Full'][l];
+const C = () => COUNTRIES[S.country];
+const needs = () => [...S.allergies, ...S.faith];
+const capOf = (r, k) => k in r.can ? r.can[k] : (ALLERGIES.some(a => a[0] === k) ? 1 : 0);
 
-function heroArt(c, tall){
-  const h = tall ? 170 : 140;
-  return `<svg viewBox="0 0 390 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-   <defs><linearGradient id="g${c[0].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
-   <rect width="390" height="${h}" fill="url(#g${c[0].slice(1)})"/>
-   <circle cx="290" cy="${h*.42}" r="30" fill="${c[4]}" opacity=".9"/>
-   <path d="M0 ${h*.62} C70 ${h*.45} 120 ${h*.5} 190 ${h*.6} S320 ${h*.42} 390 ${h*.55} V${h} H0Z" fill="${c[2]}" opacity=".85"/>
-   <path d="M0 ${h*.78} C90 ${h*.68} 170 ${h*.82} 250 ${h*.74} S360 ${h*.7} 390 ${h*.76} V${h} H0Z" fill="${c[3]}"/>
-   ${tall ? '' : `<path d="M20 ${h*.88} q20 -6 40 0 t40 0 M250 ${h*.9} q20 -6 40 0 t40 0" stroke="${c[4]}" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`}
-  </svg>`;
+function assess(r){
+  if (r.door === 'noforeign') return {ok:false, reason:'Not accepting foreign visitors (restaurant\'s stated policy)'};
+  if (r.door === 'intro') return {ok:false, reason:'Introduction only. Leeway can\'t book first-time guests here.'};
+  if (r.door === 'minimum' && S.party < 2) return {ok:false, reason:'2-person minimum, and you\'re dining solo'};
+  const blockers = needs().filter(k => capOf(r,k) === 0);
+  if (blockers.length) return {ok:false, reason:`Can't serve: ${blockers.map(k => LABEL[k]).join(', ')}`};
+  const pref = toMin(S.dinner), open = toMin(r.hours[0]), last = toMin(r.hours[1]);
+  if (pref < open) return {ok:false, hours:true, reason:`Dinner starts at ${r.hours[0]}, after your ${S.dinner} dinner time`};
+  if (pref > last) return {ok:false, hours:true, reason:`Last orders at ${clock(r.hours[1])}, before your ${S.dinner} dinner time`};
+  const w = walkMin(r);
+  if (S.walk && w > S.walk) return {ok:false, reason:`${w}-min walk from ${S.base} (your limit is ${S.walk})`};
+  const n = needs(); const full = n.filter(k => capOf(r,k) === 2).length;
+  const taste = S.cravings.filter(t => r.taste.includes(t)).length;
+  const langBonus = r.langs.includes(S.lang) ? 6 : 0;
+  const doorBonus = r.door === 'walkin' ? 3 : 0, nearBonus = w <= 10 ? 4 : 0;
+  const score = Math.min(98, 60 + (n.length ? Math.round(18 * full / n.length) : 12) + taste * 6 + langBonus + doorBonus + nearBonus);
+  return {ok:true, score, full};
 }
+function results(){
+  const list = R.filter(r => r.c === S.country).map(r => ({r, a:assess(r)}));
+  let ok = list.filter(x => x.a.ok).sort((a,b) => b.a.score - a.a.score);
+  const f = S.filter;
+  if (f === 'walkin') ok = ok.filter(x => x.r.door === 'walkin');
+  if (f === 'book') ok = ok.filter(x => x.r.door === 'reservation');
+  if (f === 'lang') ok = ok.filter(x => x.r.langs.includes(S.lang));
+  if (f === 'cert') ok = ok.filter(x => needs().length && needs().every(k => capOf(x.r,k) === 2));
+  return {ok, no:list.filter(x => !x.a.ok)};
+}
+function servesChips(r){
+  const n = needs(); if (!n.length) return '<span class="tagc">No restrictions set</span>';
+  return n.map(k => { const v = capOf(r,k); return `<span class="tagc ${v===2?'':'ask'}">${v===2?'✓':'≈'} ${LABEL[k]}${v===2?'':' on request'}</span>`; }).join('');
+}
+function flagLine(r){
+  const out = [getThere(r), `🕘 Last order ${clock(r.hours[1])}`];
+  out.push(r.langs.includes(S.lang) ? `🌐 Menu in ${S.lang}` : `🌐 Menu: ${r.langs.slice(0,2).join(', ')}`);
+  ['allergenMenu','foreignCards','cashOnly','localPhone','pictureMenu'].forEach(f => { if (r.flags.includes(f)) out.push(FLAGS[f]); });
+  return out.slice(0,5).map(x => `<span>${x}</span>`).join('');
+}
+
+/* ======================= UI helpers ======================= */
 function topbar(title, opts = {}){
   return `<div class="topbar">
-    <button class="iconbtn" data-a="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#1E3A32" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    ${opts.noBack ? `<span style="width:40px"></span>` : `<button class="iconbtn" data-a="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#1E3A32" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}
     <div class="mini">${LOGO(22)}${title || 'Leeway'}</div>
-    <button class="textbtn" data-a="restart">Start over</button></div>`;
+    <button class="iconbtn" data-a="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="#1E3A32" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`;
 }
-function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2500); }
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2700); }
+function needPills(){
+  const a = S.allergies.map(k => `<span class="pill allergy">${S.severe?'⚠️':''} ${LABEL[k]}</span>`);
+  const f = S.faith.map(k => `<span class="pill faith">${LABEL[k]}</span>`);
+  return [...a, ...f].join('') || '<span class="pill">No dietary restrictions</span>';
+}
 
-/* ================= screens ================= */
+/* ======================= screens ======================= */
 const screens = {
  welcome(){ return `<section class="screen welcome" data-screen="welcome">
    <div class="brandline">${LOGO(30,'#F7F2E8','#1E3A32')}Leeway</div>
-   <div class="art"><svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-     <defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A32"/><stop offset="1" stop-color="#2F5547"/></linearGradient></defs>
-     <rect width="390" height="300" fill="url(#wsky)"/>
-     <circle cx="250" cy="190" r="62" fill="#D8643A"/><circle cx="250" cy="190" r="86" fill="#D8643A" opacity=".14"/>
-     <path d="M0 210 C80 170 150 200 220 214 S340 180 390 196 V300 H0Z" fill="#274A3E"/>
-     <path d="M0 240 C90 222 170 252 260 238 S360 226 390 234 V300 H0Z" fill="#1E3A32"/>
-     <path d="M40 262 q22 -8 44 0 t44 0 t44 0 M220 276 q22 -8 44 0 t44 0" stroke="#EFB443" stroke-width="2.5" fill="none" opacity=".7" stroke-linecap="round"/>
-     <g fill="#F7F2E8" opacity=".55"><circle cx="60" cy="110" r="1.6"/><circle cx="120" cy="84" r="1.2"/><circle cx="330" cy="96" r="1.4"/><circle cx="180" cy="128" r="1"/></g>
+   <div class="art"><svg viewBox="0 0 390 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <rect width="390" height="290" fill="#1E3A32"/>
+     <circle cx="255" cy="168" r="78" fill="#D8643A" opacity=".16"/>
+     <ellipse cx="255" cy="196" rx="92" ry="20" fill="#16302A"/>
+     <path d="M168 176 h174 a87 87 0 0 1 -174 0z" fill="#F7F2E8"/>
+     <path d="M186 176 h138 a69 69 0 0 1 -138 0z" fill="#EADFC9"/>
+     <circle cx="230" cy="164" r="14" fill="#D8643A"/><circle cx="262" cy="160" r="11" fill="#EFB443"/><circle cx="286" cy="167" r="12" fill="#4F7A5A"/>
+     <path d="M210 120 c6 -10 -6 -18 0 -28 M250 112 c6 -10 -6 -18 0 -28 M290 120 c6 -10 -6 -18 0 -28" stroke="#F7F2E8" stroke-width="2.5" fill="none" opacity=".45" stroke-linecap="round"/>
+     <path d="M150 150 v72 M142 150 v24 a8 8 0 0 0 16 0 v-24" stroke="#EFB443" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <path d="M380 116 v84 M372 116 c-8 22 0 38 8 40" stroke="#EFB443" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <g opacity=".9"><g transform="translate(30,196)">${FLAG('KR',30)}</g><g transform="translate(44,248)">${FLAG('FR',30)}</g><g transform="translate(104,226)">${FLAG('IT',30)}</g><g transform="translate(330,240)">${FLAG('JP',30)}</g></g>
    </svg></div>
    <div class="content">
-     <h1>Your time off,<br><em>well spent.</em></h1>
-     <p class="sub">Three trip plans that fit you, each already checked for pace, travel time, crowds and budget.</p>
+     <h1>Eat local.<br><em>Without the guesswork.</em></h1>
+     <p class="sub">Restaurants in Italy, France, Japan and Korea that can safely serve your diet, and that will actually let you in.</p>
      <div class="props">
-       <div class="prop"><span class="dot">🎯</span><span><b>Fewer, better options.</b> Three plans, each explaining why it fits you.</span></div>
-       <div class="prop"><span class="dot">🌿</span><span><b>Room to breathe.</b> Rest is built in, and no day is quietly overpacked.</span></div>
-       <div class="prop"><span class="dot">🤝</span><span><b>Confidence before you pay.</b> See what's booked, what's skipped, and why that's fine.</span></div>
+       <div class="prop"><span class="dot">🛡️</span><span><b>Safe for you.</b> Matched to your allergies and your religious or cultural food rules.</span></div>
+       <div class="prop"><span class="dot">🚪</span><span><b>No rejection at the door.</b> Know before you go: walk-in, reservation only, or not an option.</span></div>
+       <div class="prop"><span class="dot">🗣️</span><span><b>Speaks for you.</b> A dietary card in the local language, sent ahead with your booking.</span></div>
      </div>
    </div>
-   <div class="footer"><button class="btn" data-a="go" data-to="setup">Plan my trip →</button><div class="fine">Takes about 2 minutes · No sign-up</div></div>
+   <div class="footer"><button class="btn" data-a="go" data-to="setup">Find places to eat →</button><button class="link" data-a="go" data-to="biz">I run a restaurant</button></div>
  </section>`; },
 
  setup(){ return `<section class="screen" data-screen="setup">${topbar()}
   <div class="scroll">
-   <div class="eyebrow">Step 1 of 2 · The basics</div>
-   <h2>Let's frame the trip.</h2>
-   <div class="section"><div class="label">How many days?<span>door to door</span></div>
-     <div class="stepper"><button data-a="days" data-v="-1" aria-label="Fewer days">−</button><div class="v" id="daysV">${S.days}<small>days</small></div><button data-a="days" data-v="1" aria-label="More days">+</button></div></div>
-   <div class="section"><div class="label">When?</div><div class="chips">${MONTHS.map(m => `<button class="chip ${S.month===m?'on':''}" data-a="set" data-k="month" data-v="${m}">${m}</button>`).join('')}</div></div>
-   <div class="section"><div class="label">Who's coming?</div><div class="seg">${Object.entries(PARTY).map(([k,p]) => `<button class="opt ${S.party===k?'on':''}" data-a="set" data-k="party" data-v="${k}"><span class="e">${p.e}</span><b>${p.label}</b><small>${p.desc}</small></button>`).join('')}</div></div>
-   <div class="section"><div class="label">Total budget<span>flights + stays + spending</span></div><div class="chips">${BUDGETS.map(b => `<button class="chip ${S.budget===b[0]?'on':''}" data-a="set" data-k="budget" data-v="${b[0]}">$${b[0]}</button>`).join('')}</div></div>
-   <div class="section"><div class="label">Flying from</div><select class="select" id="from" aria-label="Departure city">${CITIES.map(c => `<option ${S.from===c?'selected':''}>${c}</option>`).join('')}</select></div>
+   <div class="eyebrow">Step 1 of 4 · Where</div>
+   <h2>Where are you eating?</h2>
+   <div class="section"><div class="countries">${Object.entries(COUNTRIES).map(([k,c]) => `<button class="country ${S.country===k?'on':''}" data-a="country" data-v="${k}"><span class="f">${FLAG(k,36)}</span><b>${c.name}</b><small>${c.city} · ${c.blurb}</small></button>`).join('')}</div></div>
+   <div class="section"><div class="label">Your language<span>we'll match menus and staff</span></div>
+     <select class="select" id="lang" aria-label="Your language">${LANGS.map(l => `<option ${S.lang===l?'selected':''}>${l}</option>`).join('')}</select></div>
+   <div class="section"><div class="label">Party size</div>
+     <div class="stepper"><button data-a="party" data-v="-1" aria-label="Fewer people">−</button><div class="v" id="partyV">${S.party}<small>${S.party===1?'person':'people'}</small></div><button data-a="party" data-v="1" aria-label="More people">+</button></div></div>
   </div>
-  <div class="footer"><button class="btn" data-a="go" data-to="intake">Continue</button></div></section>`; },
+  <div class="footer"><button class="btn" data-a="go" data-to="prefs">Continue</button></div></section>`; },
 
- intake(){
-  const q = S.q, bars = [0,1,2,3].map(i => `<i class="${i<=q?'on':''}"></i>`).join('');
-  let body = '', cta = '';
-  if (q === 0){
-   body = `<div class="count">Question 1 of 4</div><h2>What does a great vacation day feel like?</h2>
-    <div class="pace">${PACES.map(p => `<button class="opt ${S.pace===p.id?'on':''}" data-a="pace" data-v="${p.id}"><span class="e">${p.e}</span><span><b>${p.t}</b><small>${p.s}</small></span></button>`).join('')}</div>`;
-  } else if (q === 1){
-   body = `<div class="count">Question 2 of 4</div><h2>What makes a trip for you?</h2><p class="sub">Pick up to four.</p>
-    <div class="tiles">${INTERESTS.map(([k,e,t]) => `<button class="tile ${S.interests.includes(k)?'on':''}" data-a="toggle" data-k="interests" data-v="${k}" data-max="4"><span class="e">${e}</span><b>${t}</b></button>`).join('')}</div>`;
-   cta = `<button class="btn" data-a="next" ${S.interests.length?'':'disabled'}>Next</button>`;
-  } else if (q === 2){
-   body = `<div class="count">Question 3 of 4</div><h2>Any must-haves?</h2><p class="sub">The things that make or break it.</p>
-    <div class="chips" style="margin-top:20px">${MUSTS.map(m => `<button class="chip ${S.musts.includes(m)?'on':''}" data-a="toggle" data-k="musts" data-v="${m}">${m}</button>`).join('')}</div>`;
-   cta = `<button class="btn" data-a="next">${S.musts.length ? 'Next' : 'Skip'}</button>`;
-  } else {
-   body = `<div class="count">Question 4 of 4</div><h2>And your hard no's?</h2><p class="sub">We'll design around them.</p>
-    <div class="chips" style="margin-top:20px">${NOS.map(m => `<button class="chip nochip ${S.nos.includes(m)?'on':''}" data-a="toggle" data-k="nos" data-v="${m}">🚫 ${m}</button>`).join('')}</div>`;
-   cta = `<button class="btn terra" data-a="build">Build my trips ✨</button>`;
-  }
-  return `<section class="screen" data-screen="intake">${topbar()}<div class="progress">${bars}</div>
-   <div class="scroll"><div class="eyebrow">Step 2 of 2 · Your style</div><div class="qcard">${body}</div></div>
-   ${cta ? `<div class="footer">${cta}</div>` : ''}</section>`;
- },
+ prefs(){ return `<section class="screen" data-screen="prefs">${topbar('Travel style')}
+  <div class="scroll">
+   <div class="eyebrow">Step 2 of 4 · How you travel</div>
+   <h2>Fit dinner to your days in ${C().city}.</h2>
+   <p class="sub">Set this before you fly. We'll only show places you can walk to that are still serving when you're hungry.</p>
+   <div class="panel"><h3>📍 Your base</h3><p class="hint">Where you're staying, or where you usually end the day.</p>
+     <div class="chips">${BASES[S.country].map(b => `<button class="chip ${S.base===b?'on':''}" data-a="base" data-v="${b}">${b}</button>`).join('')}</div>
+     <button class="toggle ${S.liveLoc?'on':''}" data-a="liveloc" style="margin-top:8px;border-bottom:0"><span style="font-size:13.5px">Switch to live location when I arrive</span><span class="sw"></span></button></div>
+   <div class="panel"><h3>🚶 Happy to walk up to</h3><p class="hint">Door to door from your base.</p>
+     <div class="chips">${WALKS.map(([m,t]) => `<button class="chip ${S.walk===m?'on':''}" data-a="walk" data-v="${m}">${t}</button>`).join('')}</div></div>
+   <div class="panel"><h3>🕘 You usually eat dinner</h3><p class="hint">We hide kitchens that take last orders before you sit down.</p>
+     <div class="grid2">${DINNERS.map(([v,e,t,s]) => `<button class="opt tile ${S.dinner===v?'on':''}" style="min-height:70px" data-a="dinner" data-v="${v}"><span class="e">${e}</span><b>${t}</b><small>around ${s}</small></button>`).join('')}</div></div>
+  </div>
+  <div class="footer"><button class="btn" data-a="go" data-to="diet">Continue</button></div></section>`; },
+
+ diet(){ return `<section class="screen" data-screen="diet">${topbar('Dietary profile')}
+  <div class="scroll">
+   <div class="eyebrow">Step 3 of 4 · What you can eat</div>
+   <h2>Your dietary profile</h2>
+   <p class="sub">Saved to your profile. Change it anytime from the menu.</p>
+   <div class="panel"><h3>⚠️ Allergies</h3><p class="hint">We only show places that can handle these.</p>
+     <div class="chips">${ALLERGIES.map(([k,e,t]) => `<button class="chip allergy ${S.allergies.includes(k)?'on':''}" data-a="toggle" data-k="allergies" data-v="${k}">${e} ${t}</button>`).join('')}</div>
+     <div class="seg2"><button class="${S.severe?'on':''}" data-a="severe" data-v="1">Severe / anaphylaxis</button><button class="${!S.severe?'on':''}" data-a="severe" data-v="0">Intolerance / avoid</button></div></div>
+   <div class="panel"><h3>🙏 Religious & cultural</h3><p class="hint">Dietary laws and practices we'll respect, including in cooking.</p>
+     <div class="chips">${FAITH.map(([k,e,t]) => `<button class="chip faith ${S.faith.includes(k)?'on':''}" data-a="toggle" data-k="faith" data-v="${k}">${e} ${t}</button>`).join('')}</div></div>
+  </div>
+  <div class="footer"><button class="btn" data-a="go" data-to="taste">${needs().length ? `Save ${needs().length} restriction${needs().length>1?'s':''} & continue` : 'No restrictions. Continue.'}</button></div></section>`; },
+
+ taste(){ return `<section class="screen" data-screen="taste">${topbar()}
+  <div class="scroll">
+   <div class="eyebrow">Step 4 of 4 · What you're craving</div>
+   <h2>What kind of eating are you after in ${C().city}?</h2>
+   <p class="sub">Pick any. Skip if you're open to anything.</p>
+   <div class="tiles">${CRAVINGS.map(([k,e,t,s]) => `<button class="tile ${S.cravings.includes(k)?'on':''}" data-a="toggle" data-k="cravings" data-v="${k}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
+  </div>
+  <div class="footer"><button class="btn terra" data-a="build">Find my tables ✨</button></div></section>`; },
 
  loading(){
-  const ints = S.interests.map(k => INTERESTS.find(i => i[0]===k)[2].toLowerCase());
-  const steps = [`Comparing 1,240 itineraries to your profile`, `Prioritizing ${ints.slice(0,2).join(' and ') || 'your interests'}`, `Checking ${S.month} weather, crowds & closures`, `Pacing every day for a ${(PACES.find(p=>p.id===S.pace)||PACES[1]).id} rhythm`, `Cutting 31 options that didn't fit`];
+  const steps = [`Checking ${R.filter(r=>r.c===S.country).length * 61} ${C().city} restaurants`, needs().length ? `Screening for ${needs().slice(0,2).map(k=>LABEL[k].toLowerCase()).join(' and ')}${needs().length>2?' and more':''}` : 'Ranking local favorites', `Matching menus and staff in ${S.lang}`, 'Checking door policies and booking rules', `Translating your card into ${C().lang}`];
   return `<section class="screen loading" data-screen="loading">
-   <div class="orb"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E6DECD" stroke-width="6"/><g class="spin"><path d="M60 8 a52 52 0 0 1 52 52" stroke="#D8643A" stroke-width="6" fill="none" stroke-linecap="round"/></g><circle cx="60" cy="64" r="16" fill="#D8643A"/><rect x="36" y="64" width="48" height="20" fill="#F7F2E8"/><path d="M40 70c7-5 13 5 20 0s13 5 20 0" stroke="#1E3A32" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
-   <h2>Building trips that fit you</h2>
-   <div class="lsteps">${steps.map((s,i) => `<div class="lstep" id="ls${i}"><i>✓</i>${esc(s)}</div>`).join('')}</div>
-  </section>`;
+   <div class="orb"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E6DECD" stroke-width="6"/><g class="spin"><path d="M60 8 a52 52 0 0 1 52 52" stroke="#D8643A" stroke-width="6" fill="none" stroke-linecap="round"/></g><g transform="translate(42,48)">${FLAG(S.country,36)}</g></svg></div>
+   <h2>Finding tables that fit you</h2>
+   <div class="lsteps">${steps.map((s,i) => `<div class="lstep" id="ls${i}"><i>✓</i>${esc(s)}</div>`).join('')}</div></section>`;
  },
 
  results(){
-  const p = party();
-  return `<section class="screen" data-screen="results">${topbar()}
+  const {ok, no} = results();
+  const fl = [['all','All'],['walkin','🚪 Walk-in OK'],['book','📅 Book ahead'],['lang',`🌐 ${S.lang} menu`],['cert','✓ Fully certified']];
+  return `<section class="screen" data-screen="results">${topbar(C().city)}
    <div class="scroll">
-    <div class="eyebrow">Curated for you</div>
-    <h2>Three trips that fit.<br>We'd pick the first.</h2>
-    <div class="summaryline"><span class="pill">${p.e} ${p.label}${p.n>1?' of '+p.n:''}</span><span class="pill">${S.days} days · ${S.month}</span><span class="pill">$${S.budget}</span><span class="pill">${(PACES.find(x=>x.id===S.pace)||PACES[1]).e} ${(PACES.find(x=>x.id===S.pace)||PACES[1]).t}</span></div>
-    ${TRIPS.map((t,i) => { const b = budgetCheck(t); const maxT = Math.max(...t.days.map(transitMin));
-     const restN = t.days.filter(d => d.items.some(x => x.rest)).length;
-     const why = [...t.why]; if (i === 0) why.unshift(`No day over ${fmtMin(maxT)} in transit, and protected rest on ${restN} of ${t.days.length} days`);
-     return `<article class="trip" data-trip="${t.id}">
-      <div class="hero">${heroArt(t.hero)}<span class="badge">${t.stretch ? '🧭 Stretch pick' : '✅ Plan checked'}</span>${i===0?'<span class="badge alt">Best fit</span>':''}<div class="fit"><div><b>${t.fit}</b><small>FIT</small></div></div></div>
-      <div class="body"><h3>${t.name}</h3><div class="meta">${t.country} · ${t.flight} · ${t.paceLabel}</div>
-       <div class="meta" style="color:${b.ok?'var(--sage-d)':'var(--terra-d)'};font-weight:650">${b.ok?'●':'▲'} ${b.text}</div>
-       <div class="why"><h4>Why it fits you</h4><ul>${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
-       <div class="trade"><h4>Trade-offs</h4><ul>${t.trade.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
-       <div class="proof"><span class="faces"><i style="background:#D8643A"></i><i style="background:#5E8467"></i><i style="background:#EFB443"></i></span>${t.proof}</div>
-       <button class="btn ${i?'ghost':''}" data-a="open" data-v="${t.id}">See the day-by-day →</button></div>
-     </article>`; }).join('')}
-    <p class="reassure">We cut 31 other options so you don't have to compare them.</p>
+    <div class="eyebrow">${C().flag} ${C().city}, ${C().name} · party of ${S.party}</div>
+    <h2>${ok.length} place${ok.length===1?'':'s'} that can serve you</h2>
+    <div class="pills">${needPills()}</div>
+    <div class="pills" style="margin-top:6px"><button class="pill" data-a="go" data-to="prefs">📍 ${S.base} · ${S.walk ? S.walk + '-min walk' : 'any distance'} · 🕘 ${S.dinner} ✎</button></div>
+    ${(() => { const early = no.filter(x => x.a.hours).length; return early >= 2 ? `<div class="door reservation" style="margin:12px 0 0">🕘 ${C().city} eats ${toMin(S.dinner) >= 1260 ? 'earlier than you' : toMin(S.dinner) <= 1110 ? 'later than you' : 'on its own clock'}: ${early} kitchens aren't serving at ${S.dinner}. Late-night spots are your friend.</div>` : ''; })()}
+    <div class="filters">${fl.map(([k,t]) => `<button class="chip ${S.filter===k?'on':''}" data-a="filter" data-v="${k}">${t}</button>`).join('')}</div>
+    ${ok.length ? ok.map(({r,a}) => `<button class="rcard" data-a="open" data-v="${r.id}">
+       <div class="rtop"><span class="thumb" style="background:${r.color}22">${r.e}</span><div class="t"><h3>${esc(r.name)}</h3><div class="meta">${esc(r.cuisine)} · ${r.area} · ${r.price}</div></div><div class="match"><b>${a.score}</b><small>MATCH</small></div></div>
+       <div class="door ${r.door}">${DOOR[r.door].i} ${DOOR[r.door].t}${S.requested[r.id] ? ' · Requested ✓' : ''}</div>
+       <div class="serves">${servesChips(r)}</div>
+       <div class="flags">${flagLine(r)}</div></button>`).join('')
+     : `<div class="panel"><h3>No matches with this filter</h3><p class="hint">Try "All". Your dietary filters stay on.</p></div>`}
+    ${no.length ? `<details class="na"><summary><span>🚫 Not available to you (${no.length})</span><span>Why?</span></summary>
+      ${no.map(({r,a}) => `<div class="row"><span>${r.e}</span><div><b>${esc(r.name)}</b><span>${esc(a.reason)}</span></div></div>`).join('')}
+      <p class="fineprint" style="text-align:left;margin:6px 0 12px">We list these so you don't make the trip and get turned away at the door.</p></details>` : ''}
+    <p class="fineprint">Prototype: restaurants are fictional and results are simulated.</p>
    </div></section>`;
  },
 
- itinerary(){
-  const t = trip(), days = daysOf(t);
-  const maxT = Math.max(...days.map(transitMin)), rests = days.filter(d => d.items.some(x => x.rest)).length, b = budgetCheck(t);
-  return `<section class="screen" data-screen="itinerary">${topbar(t.country)}
-   <div class="scroll" id="iscroll">
-    <div class="ihero">${heroArt(t.hero, true)}<div class="ttl"><div>${S.days} days · ${S.month} · ${party().label}</div><h2>${t.name}</h2></div></div>
-    <div class="checks">
-     <div class="check"><b>${fmtMin(maxT)}</b>longest transit day</div>
-     <div class="check"><b>${rests} of ${days.length}</b>days with protected rest</div>
-     <div class="check"><b>${t.hotels - 1}</b>hotel change${t.hotels-1===1?'':'s'}</div>
-     <div class="check"><b>${money(cost(t))}</b>${b.ok?'within budget':'over budget'}</div>
-    </div>
-    <div class="daytabs">${days.map((d,i) => `<button class="daytab ${i===0?'on':''}" data-a="jump" data-v="${i}"><small>${d.d.toUpperCase()}</small><b>${i+1}</b></button>`).join('')}</div>
-    ${days.map((d,i) => `<div class="day" id="day${i}">
-      <div class="dayhead"><div><small>Day ${i+1} · ${d.d}</small><h3>${d.title}</h3></div>
-       <div class="meter l${d.load}"><div class="bars">${[1,2,3,4,5].map(n => `<i class="${n<=d.load?'on':''}"></i>`).join('')}</div><small>${loadWord(d.load).toUpperCase()}</small></div></div>
-      <div class="timeline">${d.items.map(x => x.tr
-        ? `<div class="transit"><span>${x.tr} ${x.label} · ${fmtMin(x.min)}</span></div>`
-        : `<div class="item ${x.rest?'rest':''} ${x.anchor?'anchor':''}"><div class="t">${x.rest?'🌿':x.time}</div><div><b>${esc(x.name)}</b>${x.d?`<span class="d">${x.d}</span>`:''}${x.n?`<div class="n">${esc(x.n)}</div>`:''}${x.rn?`<div class="n">${esc(x.rn)}</div>`:''}</div></div>`).join('')}</div>
-      ${d.flag ? `<div class="note flag">⚠️ <span>${esc(d.flag)}</span></div>` : ''}
-      ${d.lighter && !d.swapped ? `<button class="swap" data-a="lighter" data-v="${i}">Make this day lighter</button>` : ''}
-      ${d.swapped ? `<button class="swap done" data-a="lighter" data-v="${i}">✓ Lighter version applied · undo</button>` : ''}
-      ${d.ok ? `<div class="note ok">✓ <span>${esc(d.ok)}</span></div>` : ''}
-     </div>`).join('')}
+ restaurant(){
+  const r = R.find(x => x.id === S.rid), d = DOOR[r.door], n = needs();
+  const flags = Object.keys(FLAGS).filter(f => f !== 'menuLangs' && r.flags.includes(f));
+  const dishes = r.dishes.map(([name, desc, safe]) => {
+    const faithOk = S.faith.every(k => safe.includes(k));
+    const unconfirmed = S.allergies.filter(k => !safe.includes(k));
+    const fits = !faithOk ? 0 : unconfirmed.length ? 1 : 2;
+    return {name, desc, fits, unconfirmed}; }).sort((a,b) => b.fits - a.fits);
+  let cta;
+  if (r.door === 'walkin') cta = `<div class="grid2"><button class="btn ghost sm" data-a="go" data-to="card">Dietary card</button><button class="btn sm" data-a="directions">Get directions</button></div>`;
+  else if (S.requested[r.id]) cta = `<div class="grid2"><button class="btn ghost sm" data-a="go" data-to="card">Dietary card</button><button class="btn sm" disabled>Requested ✓</button></div>`;
+  else cta = `<div class="grid2"><button class="btn ghost sm" data-a="go" data-to="card">Dietary card</button><button class="btn terra sm" data-a="book">Request a table</button></div>`;
+  return `<section class="screen" data-screen="restaurant">${topbar(C().city)}
+   <div class="scroll">
+    <div class="rhero" style="background:linear-gradient(160deg, ${r.color}, ${r.color}cc)"><span class="big">${r.e}</span><div><div class="m">${esc(r.cuisine)} · ${r.area} · ${r.price}</div><h2>${esc(r.name)}</h2></div></div>
+    <div class="doorbig ${r.door}"><span class="i">${d.i}</span><div><b>${d.t}</b><p>${d.d}${r.door==='reservation' ? (r.flags.includes('localPhone') ? ' Booking needs a local phone number, so Leeway books it for you.' : ' Books online from abroad.') : ''}</p></div></div>
+    <div class="section"><div class="label">Can they serve you?<span>from the restaurant's own profile</span></div>
+     <div class="list">${n.length ? n.map(k => { const v = capOf(r,k), note = (r.notes||{})[k];
+       return `<div class="li"><span class="s ${v===2?'y':v===1?'a':'n'}">${v===2?'✓':v===1?'!':'✕'}</span><div><b>${LABEL[k]}</b> · ${v===2?'Yes':v===1?'On request: tell them':'Not possible'}${note?`<small>${esc(note)}</small>`:''}</div></div>`; }).join('')
+      : `<div class="li"><span class="s y">✓</span><div>No restrictions on your profile.<small>Add allergies or religious rules from the menu.</small></div></div>`}</div></div>
+    ${dishes.length ? `<div class="section"><div class="label">What to order<span>${n.length?'checked against your profile':''}</span></div>
+     <div class="list">${dishes.map(x => `<div class="dish"><div><b>${esc(x.name)}</b><small>${esc(x.desc)}${x.fits===1 ? ` · confirm: ${x.unconfirmed.map(k=>LABEL[k].toLowerCase()).join(', ')}` : ''}</small></div>${n.length ? (x.fits===2 ? '<span class="ok">✓ FITS YOU</span>' : x.fits===1 ? '<span class="ok" style="color:var(--warn)">! CONFIRM</span>' : '<span class="ok" style="color:var(--terra-d)">✕ SKIP</span>') : ''}</div>`).join('')}</div></div>` : ''}
+    <div class="section"><div class="label">Good to know</div>
+     <div class="flaggrid"><div class="fl">${getThere(r)} from ${S.base}</div><div class="fl">🕘 Dinner ${r.hours[0]}–${clock(r.hours[1])} (last order)</div><div class="fl">🌐 Menu: ${r.langs.join(', ')}</div>${flags.map(f => `<div class="fl">${FLAGS[f]}</div>`).join('')}</div></div>
    </div>
-   <div class="footer"><button class="btn" data-a="go" data-to="summary">This feels right → Review</button></div></section>`;
+   <div class="footer">${cta}</div></section>`;
  },
 
- summary(){
-  const t = trip(), days = daysOf(t), b = budgetCheck(t);
-  const booked = t.bookings.filter((x,i) => S.booked[t.id+i] ?? x.done).length;
-  const heavy = days.filter(d => d.load >= 5).length;
-  const score = Math.min(99, t.fit - 6 + booked*2 + (heavy ? 0 : 4));
-  const C = 2*Math.PI*38, off = C*(1-score/100);
-  return `<section class="screen" data-screen="summary">${topbar('Your plan')}
+ card(){
+  const c = S.country, t = T[c], allergy = S.allergies, faith = S.faith;
+  const body = (allergy.length ? `<div>${S.severe ? t.head : t.avoid}</div><ul>${allergy.map(k => `<li>${t[k]}</li>`).join('')}</ul>` : '')
+    + (faith.length ? `${allergy.length ? `<div style="margin-top:8px">${t.rules}</div>` : ''}${faith.map(k => `<div>${t[k]}</div>`).join('')}` : '')
+    + (allergy.length && S.severe ? `<div style="margin-top:8px">${t.foot}</div>` : '');
+  const en = (allergy.length ? `${S.severe ? 'I have a severe allergy to' : 'I avoid'}: ${allergy.map(k => LABEL[k].toLowerCase()).join(', ')}. ` : '') + faith.map(k => EN[k]).join(' ') + (allergy.length && S.severe ? ' Even traces or cross-contact can make me very ill.' : '');
+  return `<section class="screen" data-screen="card">${topbar('Dietary card')}
    <div class="scroll">
-    <div class="eyebrow">Ready when you are</div>
-    <h2>${t.name}</h2>
-    <div class="ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" stroke="rgba(247,242,232,.15)" stroke-width="8" fill="none"/><circle cx="46" cy="46" r="38" stroke="#EFB443" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#F7F2E8">${score}</text></svg>
-     <div><h3>Plan confidence</h3><p>${heavy ? '1 full day left. Fine if that\'s your choice.' : 'Every day is paced and checked.'} ${booked} of ${t.bookings.length} booked.</p></div></div>
-
-    <div class="section"><div class="label">Booked vs. still open<span>tap to mark booked</span></div>
-     <div class="card">${t.bookings.map((x,i) => { const on = S.booked[t.id+i] ?? x.done;
-      return `<button class="row ${on?'on':''}" data-a="book" data-v="${i}"><span class="box">${on?'✓':''}</span><span class="txt"><b>${esc(x.name)}</b><small>${esc(x.note)}</small></span><span class="tag ${on?'booked':x.tag}">${on?'Booked':x.tag==='urgent'?'Book soon':'Can wait'}</span></button>`; }).join('')}</div></div>
-
-    <div class="section"><div class="label">Skipping on purpose</div>
-     <div class="card">${t.skips.map(s => `<div class="skip"><span class="x">✂️</span><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div></div>`).join('')}</div>
-     <p class="reassure">You won't see everything. You'll actually enjoy what you do see.</p></div>
-
-    <div class="section"><div class="label">Checks passed</div>
-     <div class="card">
-      <div class="skip"><span class="x" style="background:var(--sage)">🕒</span><div><b>No day over ${fmtMin(Math.max(...days.map(transitMin)))} in transit</b></div></div>
-      <div class="skip"><span class="x" style="background:var(--sage)">🌿</span><div><b>Rest built into ${days.filter(d=>d.items.some(x=>x.rest)).length} of ${days.length} days</b></div></div>
-      <div class="skip"><span class="x" style="background:${b.ok?'var(--sage)':'var(--terra-soft)'}">💳</span><div><b>${b.text}</b></div></div>
-      <div class="skip"><span class="x" style="background:var(--sage)">🌦️</span><div><b>${S.month} weather & crowds checked</b></div></div>
-     </div></div>
+    <div class="eyebrow">Show this to your server</div>
+    <h2>Your card in ${C().lang}</h2>
+    ${needs().length ? `<div class="dcard ${S.cardFull?'full':''}"><span class="lang">${C().code}</span><div class="loc">${body}</div><div class="en">${esc(en)}</div></div>
+      <p class="disclaim">Sent ahead automatically with every booking request. Prototype translation: have a native speaker check it before relying on it.</p>`
+    : `<div class="panel"><h3>No restrictions yet</h3><p class="hint">Add allergies or religious rules and we'll write the card for you.</p><button class="btn sm" data-a="go" data-to="diet">Set up dietary profile</button></div>`}
    </div>
-   <div class="footer"><div class="two"><button class="btn ghost" data-a="restart">Start over</button><button class="btn terra" data-a="share">Share with partner</button></div></div></section>`;
+   <div class="footer"><div class="grid2"><button class="btn ghost sm" data-a="cardsize">${S.cardFull?'Normal size':'Bigger text'}</button><button class="btn sm" data-a="back">Done</button></div></div></section>`;
+ },
+
+ biz(){
+  const b = S.biz, L = LEGAL[b.country], cc = COUNTRIES[b.country];
+  const sample = {JP:'Sushi Kawabata', KR:'Hanok Table', IT:'Aurelia', FR:'Atelier Jeanne'}[b.country];
+  const guests = [
+    {t:'Tonight 18:30', who:'2 guests · from Korea · speaks Korean', needs:[['allergy','⚠️ Shellfish (severe)'],['', 'Card sent in '+cc.lang]]},
+    {t:'Tonight 20:00', who:'4 guests · from Malaysia · speaks English', needs:[['faith','Halal'],['faith','No alcohol in cooking']]},
+    {t:'Fri 19:00', who:'2 guests · from the US · speaks English', needs:[['allergy','Tree nuts (avoid)'],['faith','Vegetarian']]}
+  ];
+  const doors = ['walkin','reservation','minimum', ...(b.country==='JP'?['intro']:[]), 'noforeign'];
+  const flagNames = {menuLangs:'🌐 Multi-language menu (EN, KO, ZH)', englishStaff:'🗣️ English-speaking staff on shift', allergenMenu:'📋 Allergen menu', pictureMenu:'📷 Picture menu', foreignCards:'💳 Takes foreign cards', bookAbroad:'📲 Accept bookings from abroad', translatorTablet:'📱 Translation tablet at tables'};
+  return `<section class="screen" data-screen="biz">${topbar('For restaurants')}
+   <div class="scroll">
+    <div class="eyebrow">Leeway for Restaurants</div>
+    <h2>Serve travelers well, and set clear rules for the door.</h2>
+    <div class="section"><div class="label">Restaurant location<span>rules change by country</span></div>
+     <div class="chips">${Object.entries(COUNTRIES).map(([k,c]) => `<button class="chip ${b.country===k?'on':''}" data-a="bizcountry" data-v="${k}">${c.flag} ${c.name}</button>`).join('')}</div></div>
+    <div class="dash-head"><h3>${sample} · ${cc.city}</h3><p>Traveler bookings this week, each with dietary needs translated into ${cc.lang}.</p>
+     <div class="stats"><div class="stat"><b>14</b><small>traveler bookings</small></div><div class="stat"><b>0</b><small>door rejections</small></div><div class="stat"><b>9</b><small>dietary cards</small></div></div></div>
+    <div class="section"><div class="label">Upcoming traveler guests</div>
+     <div class="list">${guests.map(g => `<div class="guest"><div class="top">${g.who.split(' · ')[0]}<span>${g.t}</span></div><div style="font-size:12.5px;color:var(--ink2);margin-top:2px">${g.who.split(' · ').slice(1).join(' · ')}</div><div class="needs">${g.needs.map(([c,t]) => `<span class="pill ${c}">${t}</span>`).join('')}</div></div>`).join('')}</div></div>
+    <div class="section"><div class="label">What travelers see<span>tap to change</span></div>
+     <div class="list">${Object.entries(flagNames).map(([k,t]) => `<button class="toggle ${b.flags[k]?'on':''}" data-a="bizflag" data-v="${k}"><span>${t}</span><span class="sw"></span></button>`).join('')}</div></div>
+    <div class="section"><div class="label">Door policy</div>
+     <div class="list">${doors.map(k => { const dis = k === 'noforeign' && !L.allowed; return `<button class="radio ${b.door===k?'on':''}" data-a="bizdoor" data-v="${k}" ${dis?'disabled':''}><span class="o"></span><span><b>${DOOR[k].t}${dis?' · not permitted here':''}</b><small>${k==='noforeign' ? (L.allowed ? 'Travelers won\'t be sent here. They see your stated policy instead of being turned away at the door.' : 'Not available where you operate.') : DOOR[k].d}</small></span></button>`; }).join('')}</div>
+     <div class="legal ${L.allowed?'caution':'block'}">⚖️ ${L.text}<br><span style="opacity:.8">Summary for prototype purposes, not legal advice.</span></div>
+     <p class="preview">Travelers will see: <b>${DOOR[b.door].i} ${DOOR[b.door].t}</b></p></div>
+   </div>
+   <div class="footer"><button class="btn" data-a="bizsave">Save profile</button></div></section>`;
  }
 };
 
-/* ================= render & nav ================= */
+/* ======================= render & nav ======================= */
 let current = 'welcome';
 function render(name, push = true){
   if (push && current !== name && current !== 'loading') S.stack.push(current);
   current = name; app.innerHTML = screens[name]();
+  document.getElementById('statusbar').classList.toggle('light', name === 'welcome');
   const sc = $('.scroll'); if (sc) sc.scrollTop = 0;
   if (name === 'loading') runLoading();
-  if (name === 'itinerary') watchDays();
 }
-function back(){
-  if (current === 'intake' && S.q > 0){ S.q--; return render('intake', false); }
-  const prev = S.stack.pop(); if (prev) render(prev, false);
-}
+function rerender(){ const sc = $('.scroll'), top = sc ? sc.scrollTop : 0; app.innerHTML = screens[current](); const s2 = $('.scroll'); if (s2) s2.scrollTop = top; }
+function back(){ const prev = S.stack.pop(); if (prev) render(prev, false); }
 function runLoading(){
-  const n = 5; let i = 0;
+  let i = 0; const n = 5;
   const tick = () => { if (current !== 'loading') return;
     if (i > 0) document.getElementById('ls'+(i-1))?.classList.add('done');
-    if (i < n){ document.getElementById('ls'+i)?.classList.add('on'); i++; setTimeout(tick, 520); }
-    else setTimeout(() => current === 'loading' && render('results'), 450); };
+    if (i < n){ document.getElementById('ls'+i)?.classList.add('on'); i++; setTimeout(tick, 480); }
+    else setTimeout(() => current === 'loading' && render('results'), 420); };
   setTimeout(tick, 250);
 }
-function watchDays(){
-  const sc = document.getElementById('iscroll');
-  sc.addEventListener('scroll', () => {
-    const days = [...app.querySelectorAll('.day')]; let idx = 0;
-    days.forEach((d,i) => { if (d.getBoundingClientRect().top - sc.getBoundingClientRect().top < 140) idx = i; });
-    app.querySelectorAll('.daytab').forEach((b,i) => b.classList.toggle('on', i === idx));
-  }, {passive:true});
+function overlay(html, id){ closeOverlay(); const w = document.createElement('div'); w.id = 'ov'; w.innerHTML = `<div class="scrim" data-a="close"></div>${html}`; app.appendChild(w); }
+const closeOverlay = () => document.getElementById('ov')?.remove();
+function openMenu(){
+  overlay(`<nav class="drawer" aria-label="Menu"><div class="who">${LOGO(30)}Leeway</div>
+    <button class="mitem" data-a="nav" data-to="diet"><span class="e">🛡️</span><span>Dietary profile<small>${needs().length ? needs().length + ' restriction' + (needs().length>1?'s':'') : 'Allergies & religious rules'}</small></span></button>
+    <button class="mitem" data-a="nav" data-to="setup"><span class="e">${C().flag}</span><span>Country & language<small>${C().name} · ${S.lang}</small></span></button>
+    <button class="mitem" data-a="nav" data-to="prefs"><span class="e">🧭</span><span>Travel style<small>${S.base} · ${S.walk ? S.walk + ' min' : 'any'} walk · dinner ${S.dinner}</small></span></button>
+    <button class="mitem" data-a="nav" data-to="card"><span class="e">🪪</span><span>My dietary card<small>In ${C().lang}</small></span></button>
+    <button class="mitem" data-a="nav" data-to="results"><span class="e">🍽️</span><span>My matches<small>${C().city}</small></span></button>
+    <hr>
+    <button class="mitem" data-a="nav" data-to="biz"><span class="e">🏪</span><span>For restaurants<small>Profile & door policy</small></span></button>
+    <button class="mitem" data-a="restart"><span class="e">↺</span><span>Start over</span></button>
+    <p class="fineprint" style="margin-top:auto">Prototype · fictional restaurants</p></nav>`);
 }
-function openShare(){
-  const t = trip(), wrap = document.createElement('div');
-  const ds = daysOf(t), restN = ds.filter(d => d.items.some(x => x.rest)).length, changes = t.hotels - 1;
-  wrap.innerHTML = `<div class="scrim" data-a="close"></div><div class="sheet" role="dialog" aria-label="Share plan">
-    <div class="grab"></div><h3>Share with your partner</h3>
-    <p class="sub" style="margin-top:4px">They can react to any day and suggest swaps. No account needed.</p>
-    <div class="msg">"I think I found our trip: ${S.days} days, ${esc(t.name)} in ${S.month}. Downtime is built into ${restN} of ${ds.length} days, and there's only ${changes === 1 ? 'one hotel change' : changes + ' hotel changes'}. Take a look and tell me what you'd change 👇"
-     <div class="link">${LOGO(34)}<div><b>${esc(t.name)}</b><small>leeway.travel/p/7KQ2 · ${S.days} days · confidence checked</small></div></div></div>
-    <div class="two" style="margin-top:16px"><button class="btn ghost" data-a="copy">Copy link</button><button class="btn" data-a="send">Send via Messages</button></div>
-  </div>`;
-  wrap.id = 'sheet'; app.appendChild(wrap);
+function openBook(){
+  const r = R.find(x => x.id === S.rid), slots = [];
+  for (let m = Math.max(toMin(r.hours[0]), toMin(S.dinner) - 60); m <= toMin(r.hours[1]) && slots.length < 8; m += 30) slots.push(clock(String(Math.floor(m/60)) + ':' + String(m%60).padStart(2,'0')));
+  const pick = Math.max(0, slots.indexOf(S.dinner));
+  overlay(`<div class="sheet" role="dialog" aria-label="Request a table"><div class="grab"></div>
+    <h3>Request a table · ${esc(r.name)}</h3><p class="sub" style="margin-top:4px">Tomorrow · party of ${S.party}</p>
+    <div class="slots">${slots.map((s,i) => `<button class="slot ${i===pick?'on':''}" data-a="slot" data-v="${s}" ${i!==pick && i%4===1?'disabled':''}>${s}</button>`).join('')}</div>
+    <div class="sends"><b style="color:var(--ink)">The restaurant receives, in ${C().lang}:</b><br>${needs().length ? needs().map(k => LABEL[k]).join(' · ') + (S.severe && S.allergies.length ? ' · severe allergy' : '') : 'No dietary restrictions'} · guest speaks ${S.lang}${r.flags.includes('localPhone') ? '<br>☎️ Leeway books with its local number for you.' : ''}${r.flags.includes('deposit') ? '<br>🔒 A refundable no-show deposit may be requested.' : ''}</div>
+    <div class="grid2" style="margin-top:16px"><button class="btn ghost" data-a="close">Cancel</button><button class="btn terra" data-a="sendreq">Send request</button></div></div>`);
 }
-const closeSheet = () => document.getElementById('sheet')?.remove();
 
-app.addEventListener('change', e => { if (e.target.id === 'from') S.from = e.target.value; });
+app.addEventListener('change', e => { if (e.target.id === 'lang') S.lang = e.target.value; });
 app.addEventListener('click', e => {
-  const el = e.target.closest('[data-a]'); if (!el) return;
+  const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
   const a = el.dataset.a, v = el.dataset.v, k = el.dataset.k;
   switch (a){
     case 'go': return render(el.dataset.to);
     case 'back': return back();
-    case 'restart': S = fresh(); current = 'welcome'; return render('welcome', false);
-    case 'days': S.days = Math.min(14, Math.max(3, S.days + Number(v))); $('#daysV').innerHTML = `${S.days}<small>days</small>`; return;
-    case 'set': S[k] = v; app.querySelectorAll(`[data-k="${k}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); return;
-    case 'pace': S.pace = v; app.querySelectorAll('[data-a="pace"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); setTimeout(() => { S.q = 1; render('intake', false); }, 280); return;
-    case 'toggle': { const arr = S[k], i = arr.indexOf(v), max = Number(el.dataset.max || 99);
-      if (i >= 0) arr.splice(i,1); else if (arr.length < max) arr.push(v); else { toast(`Up to ${max}. Choose your favorites.`); return; }
-      return render('intake', false); }
-    case 'next': S.q++; return render('intake', false);
+    case 'menu': return openMenu();
+    case 'close': return closeOverlay();
+    case 'nav': closeOverlay(); return render(el.dataset.to);
+    case 'restart': closeOverlay(); S = fresh(); current = 'welcome'; return render('welcome', false);
+    case 'base': S.base = v; return rerender();
+    case 'walk': S.walk = Number(v); return rerender();
+    case 'dinner': S.dinner = v; return rerender();
+    case 'liveloc': S.liveLoc = !S.liveLoc; return rerender();
+    case 'country': S.country = v; S.biz.country = v; if (!BASES[v].includes(S.base)) S.base = BASES[v][0]; app.querySelectorAll('[data-a="country"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); return;
+    case 'party': S.party = Math.min(10, Math.max(1, S.party + Number(v))); $('#partyV').innerHTML = `${S.party}<small>${S.party===1?'person':'people'}</small>`; return;
+    case 'toggle': { const arr = S[k], i = arr.indexOf(v); i >= 0 ? arr.splice(i,1) : arr.push(v); return rerender(); }
+    case 'severe': S.severe = v === '1'; return rerender();
     case 'build': return render('loading');
-    case 'open': S.trip = v; return render('itinerary');
-    case 'jump': { const d = document.getElementById('day'+v); d && d.scrollIntoView({behavior:'smooth', block:'start'}); return; }
-    case 'lighter': { const key = S.trip + v; S.lighter[key] = !S.lighter[key]; const sc = $('.scroll').scrollTop; render('itinerary', false); $('.scroll').scrollTop = sc; toast(S.lighter[key] ? 'Day lightened. Confidence went up.' : 'Original day restored'); return; }
-    case 'book': { const t = trip(), key = t.id + v, cur = S.booked[key] ?? t.bookings[v].done; S.booked[key] = !cur; const sc = $('.scroll').scrollTop; render('summary', false); $('.scroll').scrollTop = sc; return; }
-    case 'share': return openShare();
-    case 'close': return closeSheet();
-    case 'copy': closeSheet(); return toast('Link copied');
-    case 'send': closeSheet(); return toast('Sent! We\'ll tell you when they react.');
+    case 'filter': S.filter = v; return rerender();
+    case 'open': S.rid = v; return render('restaurant');
+    case 'book': return openBook();
+    case 'slot': app.querySelectorAll('.slot').forEach(b => b.classList.toggle('on', b === el)); return;
+    case 'sendreq': { const r = R.find(x => x.id === S.rid); S.requested[r.id] = true; closeOverlay(); rerender(); return toast(`Request sent with your card in ${C().lang}. We'll confirm in about 2 hours.`); }
+    case 'directions': return toast('Opening walking directions…');
+    case 'cardsize': S.cardFull = !S.cardFull; return rerender();
+    case 'bizcountry': S.biz.country = v; if (!LEGAL[v].allowed && S.biz.door === 'noforeign') S.biz.door = 'reservation'; if (v !== 'JP' && S.biz.door === 'intro') S.biz.door = 'reservation'; return rerender();
+    case 'bizflag': S.biz.flags[v] = !S.biz.flags[v]; return rerender();
+    case 'bizdoor': S.biz.door = v; return rerender();
+    case 'bizsave': return toast('Saved. Travelers now see your updated profile.');
   }
 });
 render('welcome', false);
 
-/* scale the phone frame to fit shorter laptop screens */
-function fitPhone(){
-  const ph = document.getElementById('phone');
-  if (innerWidth <= 520){ ph.style.zoom = ''; return; }
-  ph.style.zoom = Math.min(1, (innerHeight - 48) / 870).toFixed(3);
-}
+function fitPhone(){ const ph = document.getElementById('phone'); if (innerWidth <= 520){ ph.style.zoom = ''; return; } ph.style.zoom = Math.min(1, (innerHeight - 48) / 870).toFixed(3); }
 addEventListener('resize', fitPhone); fitPhone();
 </script>
 </body>
