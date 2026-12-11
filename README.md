@@ -1,6 +1,7 @@
 # Wayfit: places abroad that fit you, and will let you in
 
-**Live prototype:** https://andrewan93.github.io/wayfit/
+**Live prototype:** https://wayfit.vercel.app
+(Mirror on GitHub Pages: https://andrewan93.github.io/wayfit/)
 
 Wayfit helps travelers find places abroad that fit them, and that will actually let them in. It starts with food: local restaurants in Italy, France, Japan and Korea that can safely serve the traveler's allergies and religious or cultural food rules, are open when they want to eat, and are within walking distance. Attractions and stays come next.
 
