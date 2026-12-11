@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E8">
-<title>Leeway: eat local, without the guesswork</title>
+<title>Wayfit: places that fit you, and will let you in</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231E3A32'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23D8643A'/%3E%3Crect x='5' y='22' width='30' height='12' fill='%231E3A32'/%3E%3Cpath d='M8 26c4-3 8 3 12 0s8 3 12 0' stroke='%23F7F2E8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -254,8 +254,8 @@ h1{font-size:34px;line-height:1.08} h2{font-size:27px;line-height:1.12;margin-to
 <body>
 <div class="stage">
   <aside class="blurb">
-    <div class="mark"><span id="logoBig"></span>Leeway</div>
-    <p>For travelers who travel to eat. Tell Leeway your allergies and religious or cultural food rules, and it finds local restaurants in Italy, France, Japan and Korea that can actually serve you. It also tells you which ones you shouldn't bother walking into.</p>
+    <div class="mark"><span id="logoBig"></span>Wayfit</div>
+    <p><b>Places abroad that fit you, and will let you in.</b> Wayfit starts with food. Tell it your allergies and religious or cultural food rules, and it finds local restaurants in Italy, France, Japan and Korea that can actually serve you. It also tells you which ones you shouldn't bother walking into. Attractions and stays come next.</p>
     <p>Restaurants get a simple dashboard to show how foreigner-friendly they are, within each country's laws.</p>
     <p>Clickable prototype. Restaurants are fictional, and all results are simulated.</p>
     <small>OIDD 6540 · Product Management · Andrew C. An</small>
@@ -322,8 +322,8 @@ const DOOR = {
   walkin:{i:'🚪', t:'Walk-ins welcome', d:'Just show up. Expect a short wait at peak times.'},
   reservation:{i:'📅', t:'Reservation only. Don\'t try to walk in.', d:'Walk-ins are turned away, even when tables look empty.'},
   minimum:{i:'👥', t:'2-person minimum', d:'Solo diners aren\'t seated. That\'s the house rule for everyone, not about you.'},
-  intro:{i:'🤝', t:'Introduction only (ichigen-san okotowari)', d:'Takes first-time guests only through a regular or a hotel concierge. Leeway can\'t book it.'},
-  noforeign:{i:'⛔', t:'Not accepting foreign visitors', d:'The restaurant\'s stated policy. Leeway won\'t send you here.'}
+  intro:{i:'🤝', t:'Introduction only (ichigen-san okotowari)', d:'Takes first-time guests only through a regular or a hotel concierge. Wayfit can\'t book it.'},
+  noforeign:{i:'⛔', t:'Not accepting foreign visitors', d:'The restaurant\'s stated policy. Wayfit won\'t send you here.'}
 };
 const LEGAL = {
   IT:{allowed:false, text:'Not available in Italy. Refusing service because of national origin is prohibited discrimination under Italian law (D.Lgs. 286/1998, art. 43). Use reservation, language or capacity rules that apply to every guest instead.'},
@@ -426,7 +426,7 @@ const R = [
  {id:'hanok', c:'KR', name:'Hanok Table', cuisine:'Modern Korean tasting', area:'Bukchon', price:'₩₩₩₩', e:'🏯', color:'#5B4A6E', door:'reservation', taste:['splurge','classic'],
   langs:['Korean','English','Japanese','Mandarin'], flags:['englishStaff','allergenMenu','foreignCards','localPhone','deposit'],
   can:{veg:2, vegan:1, halal:1, nobeef:2, nopork:2, noalcohol:2, buddhist:1, shellfish:1, sesame:1, gluten:1, soy:1},
-  notes:{halal:'Halal-sourced beef with 3 days\' notice', localPhone:'Books through a Korean app; Leeway books for you'},
+  notes:{halal:'Halal-sourced beef with 3 days\' notice', localPhone:'Books through a Korean app; Wayfit books for you'},
   dishes:[['Seasonal tasting','10 courses, temple-to-royal',['nopork','nobeef']],['Vegetable tasting','10 courses',['veg','nopork','nobeef','noalcohol']]]},
  {id:'salam', c:'KR', name:'Salam Bapsang', cuisine:'Korean home cooking · halal certified', area:'Itaewon', price:'₩₩', e:'🍚', color:'#3F7A6E', door:'walkin', taste:['family','classic'],
   langs:['Korean','English','Arabic'], flags:['englishStaff','pictureMenu','foreignCards'],
@@ -483,7 +483,7 @@ const capOf = (r, k) => k in r.can ? r.can[k] : (ALLERGIES.some(a => a[0] === k)
 
 function assess(r){
   if (r.door === 'noforeign') return {ok:false, reason:'Not accepting foreign visitors (restaurant\'s stated policy)'};
-  if (r.door === 'intro') return {ok:false, reason:'Introduction only. Leeway can\'t book first-time guests here.'};
+  if (r.door === 'intro') return {ok:false, reason:'Introduction only. Wayfit can\'t book first-time guests here.'};
   if (r.door === 'minimum' && S.party < 2) return {ok:false, reason:'2-person minimum, and you\'re dining solo'};
   const blockers = needs().filter(k => capOf(r,k) === 0);
   if (blockers.length) return {ok:false, reason:`Can't serve: ${blockers.map(k => LABEL[k]).join(', ')}`};
@@ -524,7 +524,7 @@ function flagLine(r){
 function topbar(title, opts = {}){
   return `<div class="topbar">
     ${opts.noBack ? `<span style="width:40px"></span>` : `<button class="iconbtn" data-a="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#1E3A32" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}
-    <div class="mini">${LOGO(22)}${title || 'Leeway'}</div>
+    <div class="mini">${LOGO(22)}${title || 'Wayfit'}</div>
     <button class="iconbtn" data-a="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="#1E3A32" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`;
 }
 function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2700); }
@@ -537,7 +537,7 @@ function needPills(){
 /* ======================= screens ======================= */
 const screens = {
  welcome(){ return `<section class="screen welcome" data-screen="welcome">
-   <div class="brandline">${LOGO(30,'#F7F2E8','#1E3A32')}Leeway</div>
+   <div class="brandline">${LOGO(30,'#F7F2E8','#1E3A32')}Wayfit</div>
    <div class="art"><svg viewBox="0 0 390 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
      <rect width="390" height="290" fill="#1E3A32"/>
      <circle cx="255" cy="168" r="78" fill="#D8643A" opacity=".16"/>
@@ -658,7 +658,7 @@ const screens = {
   return `<section class="screen" data-screen="restaurant">${topbar(C().city)}
    <div class="scroll">
     <div class="rhero" style="background:linear-gradient(160deg, ${r.color}, ${r.color}cc)"><span class="big">${r.e}</span><div><div class="m">${esc(r.cuisine)} · ${r.area} · ${r.price}</div><h2>${esc(r.name)}</h2></div></div>
-    <div class="doorbig ${r.door}"><span class="i">${d.i}</span><div><b>${d.t}</b><p>${d.d}${r.door==='reservation' ? (r.flags.includes('localPhone') ? ' Booking needs a local phone number, so Leeway books it for you.' : ' Books online from abroad.') : ''}</p></div></div>
+    <div class="doorbig ${r.door}"><span class="i">${d.i}</span><div><b>${d.t}</b><p>${d.d}${r.door==='reservation' ? (r.flags.includes('localPhone') ? ' Booking needs a local phone number, so Wayfit books it for you.' : ' Books online from abroad.') : ''}</p></div></div>
     <div class="section"><div class="label">Can they serve you?<span>from the restaurant's own profile</span></div>
      <div class="list">${n.length ? n.map(k => { const v = capOf(r,k), note = (r.notes||{})[k];
        return `<div class="li"><span class="s ${v===2?'y':v===1?'a':'n'}">${v===2?'✓':v===1?'!':'✕'}</span><div><b>${LABEL[k]}</b> · ${v===2?'Yes':v===1?'On request: tell them':'Not possible'}${note?`<small>${esc(note)}</small>`:''}</div></div>`; }).join('')
@@ -700,7 +700,7 @@ const screens = {
   const flagNames = {menuLangs:'🌐 Multi-language menu (EN, KO, ZH)', englishStaff:'🗣️ English-speaking staff on shift', allergenMenu:'📋 Allergen menu', pictureMenu:'📷 Picture menu', foreignCards:'💳 Takes foreign cards', bookAbroad:'📲 Accept bookings from abroad', translatorTablet:'📱 Translation tablet at tables'};
   return `<section class="screen" data-screen="biz">${topbar('For restaurants')}
    <div class="scroll">
-    <div class="eyebrow">Leeway for Restaurants</div>
+    <div class="eyebrow">Wayfit for Restaurants</div>
     <h2>Serve travelers well, and set clear rules for the door.</h2>
     <div class="section"><div class="label">Restaurant location<span>rules change by country</span></div>
      <div class="chips">${Object.entries(COUNTRIES).map(([k,c]) => `<button class="chip ${b.country===k?'on':''}" data-a="bizcountry" data-v="${k}">${c.flag} ${c.name}</button>`).join('')}</div></div>
@@ -741,7 +741,7 @@ function runLoading(){
 function overlay(html, id){ closeOverlay(); const w = document.createElement('div'); w.id = 'ov'; w.innerHTML = `<div class="scrim" data-a="close"></div>${html}`; app.appendChild(w); }
 const closeOverlay = () => document.getElementById('ov')?.remove();
 function openMenu(){
-  overlay(`<nav class="drawer" aria-label="Menu"><div class="who">${LOGO(30)}Leeway</div>
+  overlay(`<nav class="drawer" aria-label="Menu"><div class="who">${LOGO(30)}Wayfit</div>
     <button class="mitem" data-a="nav" data-to="diet"><span class="e">🛡️</span><span>Dietary profile<small>${needs().length ? needs().length + ' restriction' + (needs().length>1?'s':'') : 'Allergies & religious rules'}</small></span></button>
     <button class="mitem" data-a="nav" data-to="setup"><span class="e">${C().flag}</span><span>Country & language<small>${C().name} · ${S.lang}</small></span></button>
     <button class="mitem" data-a="nav" data-to="prefs"><span class="e">🧭</span><span>Travel style<small>${S.base} · ${S.walk ? S.walk + ' min' : 'any'} walk · dinner ${S.dinner}</small></span></button>
@@ -759,7 +759,7 @@ function openBook(){
   overlay(`<div class="sheet" role="dialog" aria-label="Request a table"><div class="grab"></div>
     <h3>Request a table · ${esc(r.name)}</h3><p class="sub" style="margin-top:4px">Tomorrow · party of ${S.party}</p>
     <div class="slots">${slots.map((s,i) => `<button class="slot ${i===pick?'on':''}" data-a="slot" data-v="${s}" ${i!==pick && i%4===1?'disabled':''}>${s}</button>`).join('')}</div>
-    <div class="sends"><b style="color:var(--ink)">The restaurant receives, in ${C().lang}:</b><br>${needs().length ? needs().map(k => LABEL[k]).join(' · ') + (S.severe && S.allergies.length ? ' · severe allergy' : '') : 'No dietary restrictions'} · guest speaks ${S.lang}${r.flags.includes('localPhone') ? '<br>☎️ Leeway books with its local number for you.' : ''}${r.flags.includes('deposit') ? '<br>🔒 A refundable no-show deposit may be requested.' : ''}</div>
+    <div class="sends"><b style="color:var(--ink)">The restaurant receives, in ${C().lang}:</b><br>${needs().length ? needs().map(k => LABEL[k]).join(' · ') + (S.severe && S.allergies.length ? ' · severe allergy' : '') : 'No dietary restrictions'} · guest speaks ${S.lang}${r.flags.includes('localPhone') ? '<br>☎️ Wayfit books with its local number for you.' : ''}${r.flags.includes('deposit') ? '<br>🔒 A refundable no-show deposit may be requested.' : ''}</div>
     <div class="grid2" style="margin-top:16px"><button class="btn ghost" data-a="close">Cancel</button><button class="btn terra" data-a="sendreq">Send request</button></div></div>`);
 }
 

@@ -1,8 +1,8 @@
-# Leeway: Prototype for Confident Dining Abroad
+# Wayfit: places abroad that fit you, and will let you in
 
-**Live prototype:** https://andrewan93.github.io/trip-planner-prototype/
+**Live prototype:** https://andrewan93.github.io/wayfit/
 
-Leeway is for travelers who travel to eat. It helps them find local restaurants in Italy, France, Japan and Korea that can safely serve their allergies and religious or cultural food rules, are open when they want to eat, are within walking distance, and will actually let them in.
+Wayfit helps travelers find places abroad that fit them, and that will actually let them in. It starts with food: local restaurants in Italy, France, Japan and Korea that can safely serve the traveler's allergies and religious or cultural food rules, are open when they want to eat, and are within walking distance. Attractions and stays come next.
 
 It is two-sided. Restaurants get a simple profile and dashboard to signal how ready they are for foreign guests (multi-language menu, English-speaking staff, allergen menu, foreign cards) and to state a clear door policy. The door-policy options follow each country's law: a "no foreign visitors" policy cannot be set in France or Italy, where it is illegal.
 
@@ -17,7 +17,7 @@ Built for **OIDD 6540 Product Management** by Andrew C. An.
 6. Matches: door policy, can-they-serve-you badges, walk time, last order, plus "Not available to you" with reasons
 7. Restaurant detail with a "Request a table" flow
 8. Dietary card in the local language
-9. Leeway for Restaurants: traveler guests, service flags, door policy with country-specific legal guidance
+9. Wayfit for Restaurants: traveler guests, service flags, door policy with country-specific legal guidance
 
 ## Notes
 - A single static `index.html`: no build step, no backend, no API keys.
