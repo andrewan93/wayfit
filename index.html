@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E8">
+<title>Leeway: vacations with room to breathe</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231E3A32'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23D8643A'/%3E%3Crect x='5' y='22' width='30' height='12' fill='%231E3A32'/%3E%3Cpath d='M8 26c4-3 8 3 12 0s8 3 12 0' stroke='%23F7F2E8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F7F2E8; --card:#FFFDF8; --ink:#1E3A32; --ink2:#465B53; --muted:#86928B;
+  --line:#E6DECD; --terra:#D8643A; --terra-d:#B94F29; --terra-soft:#F7E1D3;
+  --sage:#DCE7DA; --sage-d:#5E8467; --sun:#EFB443; --sun-soft:#FBEFD2; --warn:#B8741A;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:#E9E2D3;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* ---------- desktop stage ---------- */
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px;padding:32px}
+.blurb{max-width:300px}
+.blurb .mark{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:28px;font-weight:700}
+.blurb p{margin-top:14px;color:var(--ink2);line-height:1.55;font-size:15px}
+.blurb small{display:block;margin-top:22px;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.phone{position:relative;width:390px;height:844px;border-radius:52px;background:var(--paper);
+  box-shadow:0 0 0 11px #1b1b1b,0 0 0 13px #3a3a3a,0 40px 80px -20px rgba(30,58,50,.45);overflow:hidden;flex-shrink:0}
+.statusbar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;
+  padding:0 34px 0 40px;font-size:15px;font-weight:600;z-index:30;pointer-events:none}
+.statusbar .island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#111}
+.statusbar .icons{display:flex;gap:6px;align-items:center}
+@media (max-width:520px){
+  body{background:var(--paper)}
+  .stage{padding:0;display:block}
+  .blurb{display:none}
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  .statusbar{display:none}
+  .screen{padding-top:14px!important}
+}
+
+/* ---------- screens ---------- */
+#app{position:absolute;inset:0}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:50px;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 22px 24px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 8px;min-height:48px}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.iconbtn:active{background:var(--line)}
+.topbar .mini{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-weight:700;font-size:17px}
+.textbtn{font-size:13px;font-weight:600;color:var(--ink2);padding:8px 10px;border-radius:10px}
+.textbtn:active{background:var(--line)}
+.footer{padding:12px 22px 26px;background:linear-gradient(to top,var(--paper) 70%,rgba(247,242,232,0))}
+.btn{width:100%;height:56px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:650;font-size:17px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.terra{background:var(--terra)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--terra)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+h1{font-size:34px;line-height:1.08}
+h2{font-size:27px;line-height:1.12;margin-top:6px}
+h3{font-size:19px}
+.sub{color:var(--ink2);font-size:15.5px;line-height:1.5;margin-top:10px}
+.section{margin-top:24px}
+.label{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:10px;display:flex;justify-content:space-between}
+.label span{font-weight:500;color:var(--muted)}
+
+/* welcome */
+.welcome{background:var(--ink);color:var(--paper)}
+.welcome .art{height:300px;position:relative;margin-top:-50px}
+.welcome .art svg{position:absolute;inset:0;width:100%;height:100%}
+.welcome .content{padding:6px 28px 0;flex:1}
+.welcome h1{font-size:40px;color:var(--paper)}
+.welcome h1 em{font-style:italic;color:var(--sun)}
+.welcome .sub{color:#C9D3CC}
+.props{margin-top:22px;display:grid;gap:12px}
+.prop{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.4;color:#E4EAE4}
+.prop b{color:var(--paper)}
+.prop .dot{flex:0 0 28px;height:28px;border-radius:9px;background:rgba(247,242,232,.1);display:grid;place-items:center;font-size:14px}
+.welcome .footer{background:none}
+.welcome .btn{background:var(--terra);color:#fff}
+.welcome .fine{text-align:center;font-size:12.5px;color:#9FB0A6;margin-top:12px}
+.brandline{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:20px;color:var(--paper);position:absolute;left:28px;top:62px;z-index:2}
+
+/* chips & controls */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14.5px;font-weight:550;transition:all .15s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:active{transform:scale(.96)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px;text-align:left;transition:all .15s}
+.opt .e{font-size:22px}
+.opt b{display:block;margin-top:6px;font-size:15px}
+.opt small{color:var(--muted);font-size:12.5px}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px}
+.stepper button{width:44px;height:44px;border-radius:12px;background:var(--paper);font-size:22px;font-weight:600}
+.stepper .v{font-family:var(--serif);font-size:26px;font-weight:700}
+.stepper .v small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
+.select{width:100%;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font:inherit;font-size:15.5px;color:var(--ink);appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231E3A32' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+
+/* intake */
+.progress{display:flex;gap:6px;padding:0 22px 6px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress i.on{background:var(--terra)}
+.qcard{margin-top:8px}
+.qcard .count{font-size:13px;color:var(--muted);font-weight:600}
+.pace{display:grid;gap:12px;margin-top:22px}
+.pace .opt{display:flex;gap:14px;align-items:center;padding:16px}
+.pace .opt .e{font-size:30px;width:48px;height:48px;border-radius:14px;background:var(--sun-soft);display:grid;place-items:center;flex:0 0 48px}
+.pace .opt b{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.tile{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px 12px;text-align:left;position:relative;min-height:88px;transition:all .15s}
+.tile .e{font-size:26px}
+.tile b{display:block;margin-top:8px;font-size:14.5px}
+.tile.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tile.on::after{content:"✓";position:absolute;right:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px;display:grid;place-items:center}
+.nochip.on{background:var(--terra);border-color:var(--terra)}
+
+/* loading */
+.loading{justify-content:center;align-items:center;text-align:center;padding:0 34px}
+.orb{width:120px;height:120px;position:relative;margin-bottom:30px}
+.orb svg{width:100%;height:100%}
+.orb .spin{animation:spin 2.6s linear infinite;transform-origin:60px 60px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lsteps{margin-top:26px;text-align:left;display:grid;gap:12px;width:100%}
+.lstep{display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--muted);opacity:.35;transition:all .35s}
+.lstep.on{opacity:1;color:var(--ink)}
+.lstep i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-style:normal;flex:0 0 22px}
+.lstep.done i{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+
+/* results */
+.summaryline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.trip{margin-top:18px;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px -16px rgba(30,58,50,.4)}
+.trip .hero{height:140px;position:relative}
+.trip .hero svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;left:14px;top:14px;background:rgba(255,253,248,.94);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}
+.badge.alt{left:auto;right:14px;background:var(--ink);color:var(--paper)}
+.fit{position:absolute;right:14px;bottom:-22px;width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
+.fit b{font-family:var(--serif);font-size:19px;line-height:1}
+.fit small{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--muted);display:block;text-align:center}
+.trip .body{padding:18px 18px 18px}
+.trip h3{font-size:22px;padding-right:62px}
+.trip .meta{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.why{margin-top:14px;background:var(--sage);border-radius:16px;padding:12px 14px}
+.why h4,.trade h4{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.why h4{color:var(--sage-d)}
+.why li,.trade li{list-style:none;font-size:14px;line-height:1.4;display:flex;gap:8px;margin-top:5px}
+.why li::before{content:"✓";color:var(--sage-d);font-weight:800}
+.trade{margin-top:10px;background:var(--sun-soft);border-radius:16px;padding:12px 14px}
+.trade h4{color:var(--warn)}
+.trade li::before{content:"↔";color:var(--warn);font-weight:800}
+.proof{margin-top:12px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.faces{display:flex}
+.faces i{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px;display:block}
+.faces i:first-child{margin-left:0}
+.trip .btn{margin-top:16px;height:50px;font-size:16px}
+
+/* itinerary */
+.ihero{height:170px;position:relative;margin:0 -22px}
+.ihero svg{position:absolute;inset:0;width:100%;height:100%}
+.ihero .ttl{position:absolute;left:22px;bottom:16px;right:22px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.ihero .ttl h2{color:#fff;margin:0}
+.ihero .ttl div{font-size:13px;font-weight:600;opacity:.95}
+.checks{display:flex;gap:8px;overflow-x:auto;margin:16px -22px 0;padding:0 22px;scrollbar-width:none}
+.checks::-webkit-scrollbar{display:none}
+.check{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.3;max-width:150px}
+.check b{display:block;font-size:15px;font-family:var(--serif)}
+.daytabs{display:flex;gap:8px;overflow-x:auto;margin:18px -22px 4px;padding:0 22px 4px;scrollbar-width:none;position:sticky;top:-4px;background:var(--paper);z-index:5;padding-top:8px}
+.daytabs::-webkit-scrollbar{display:none}
+.daytab{flex:0 0 auto;width:52px;padding:8px 0;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center}
+.daytab small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.daytab b{font-family:var(--serif);font-size:18px}
+.daytab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.daytab.on small{color:#B8C7BE}
+.day{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;scroll-margin-top:84px}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dayhead small{font-size:12px;font-weight:700;color:var(--terra);letter-spacing:.06em;text-transform:uppercase}
+.dayhead h3{margin-top:2px}
+.meter{text-align:right;flex:0 0 auto}
+.meter .bars{display:flex;gap:3px;justify-content:flex-end}
+.meter .bars i{width:9px;height:14px;border-radius:3px;background:var(--line)}
+.meter .bars i.on{background:var(--sage-d)}
+.meter.l4 .bars i.on,.meter.l5 .bars i.on{background:var(--terra)}
+.meter.l3 .bars i.on{background:var(--sun)}
+.meter small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.03em}
+.timeline{margin-top:14px;position:relative}
+.item{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:8px 0}
+.item .t{font-size:12.5px;font-weight:700;color:var(--ink2);padding-top:2px}
+.item b{font-size:15px;display:block}
+.item .n{font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.item .d{font-size:12px;color:var(--muted);font-weight:600}
+.item.rest{background:var(--sage);border-radius:12px;padding:10px;margin:4px 0;grid-template-columns:36px 1fr}
+.item.anchor b::after{content:"Anchor";font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--terra-soft);color:var(--terra-d);padding:2px 6px;border-radius:6px;margin-left:8px;vertical-align:2px}
+.transit{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:2px 0 2px 56px;position:relative}
+.transit::before{content:"";position:absolute;left:66px;top:-4px;bottom:-4px;border-left:2px dotted var(--line)}
+.transit span{background:var(--card);position:relative;padding:2px 0}
+.note{margin-top:12px;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4;display:flex;gap:8px}
+.note.ok{background:#EEF3EC;color:#3E5D46}
+.note.flag{background:var(--terra-soft);color:var(--terra-d)}
+.swap{margin-top:10px;width:100%;height:44px;border-radius:12px;border:1.5px dashed var(--terra);color:var(--terra-d);font-weight:700;font-size:14px}
+.swap.done{border-style:solid;border-color:var(--sage-d);color:var(--sage-d)}
+
+/* summary */
+.ring{display:flex;gap:18px;align-items:center;background:var(--ink);color:var(--paper);border-radius:24px;padding:18px;margin-top:16px}
+.ring svg{flex:0 0 92px}
+.ring h3{color:var(--paper);font-size:20px}
+.ring p{font-size:13.5px;color:#C9D3CC;margin-top:4px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin-top:12px}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row:last-child{border-bottom:0}
+.box{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;flex:0 0 26px;font-size:14px;color:#fff;transition:all .15s}
+.row.on .box{background:var(--sage-d);border-color:var(--sage-d)}
+.row .txt{flex:1}
+.row b{font-size:14.5px;display:block}
+.row small{font-size:12.5px;color:var(--ink2)}
+.row.on b{color:var(--muted);text-decoration:line-through}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:7px;flex:0 0 auto}
+.tag.urgent{background:var(--terra-soft);color:var(--terra-d)}
+.tag.wait{background:var(--paper);color:var(--muted)}
+.tag.booked{background:var(--sage);color:var(--sage-d)}
+.skip{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.skip:last-child{border-bottom:0}
+.skip .x{flex:0 0 26px;height:26px;border-radius:8px;background:var(--sun-soft);display:grid;place-items:center;font-size:13px}
+.skip b{font-size:14.5px}
+.skip p{font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.reassure{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2);text-align:center;margin:18px 10px 0;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* sheet & toast */
+.scrim{position:absolute;inset:0;background:rgba(20,32,28,.45);z-index:40;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:28px 28px 0 0;padding:10px 22px 30px;z-index:41;animation:up .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;font-size:14px;line-height:1.5}
+.msg .link{margin-top:10px;display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:10px}
+.msg .link b{font-size:13.5px;display:block}
+.msg .link small{font-size:12px;color:var(--muted)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:50;white-space:nowrap;animation:toast 2.4s forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="blurb">
+    <div class="mark"><span id="logoBig"></span>Leeway</div>
+    <p>Answer a few quick questions and get three trip plans that fit you. Each one is already checked for pace, travel time, crowds and budget, and says what it skips and why.</p>
+    <p>Clickable prototype. All results are simulated with sample data.</p>
+    <small>OIDD 6540 · Product Management · Andrew C. An</small>
+  </aside>
+  <div class="phone" id="phone">
+    <div class="statusbar"><span>9:41</span><span class="island"></span><span class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="currentColor" fill="none" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".5"/></svg>
+    </span></div>
+    <div id="app"></div>
+  </div>
+</div>
+
+<script>
+/* ================= data ================= */
+const LOGO = (s=28, bg='#1E3A32', wave='#F7F2E8') => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="${bg}"/><circle cx="20" cy="22" r="8" fill="#D8643A"/><rect x="5" y="22" width="30" height="12" fill="${bg}"/><path d="M8 26c4-3 8 3 12 0s8 3 12 0" stroke="${wave}" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+
+const PARTY = {
+  solo:{label:'Solo', n:1, e:'🧳', desc:'Just me'},
+  couple:{label:'Couple', n:2, e:'💑', desc:'Me + partner'},
+  family:{label:'Family', n:4, e:'👨‍👩‍👧‍👦', desc:'With kids'},
+  friends:{label:'Friends', n:4, e:'🥂', desc:'Group trip'}
+};
+const BUDGETS = [['3–5k',3000,5000],['5–8k',5000,8000],['8–12k',8000,12000],['12k+',12000,99999]];
+const MONTHS = ['Sep','Oct','Nov','Mar','Apr','May'];
+const CITIES = ['Philadelphia (PHL)','New York (JFK/EWR)','Boston (BOS)','Washington (IAD)','Chicago (ORD)','San Francisco (SFO)'];
+const PACES = [
+  {id:'easy', e:'☕', t:'Slow mornings, one big thing', s:'Rest is the point'},
+  {id:'balanced', e:'🚶', t:'A good mix', s:'Busy mornings, easy afternoons'},
+  {id:'full', e:'⚡', t:'Pack it in', s:'I\'ll sleep when I\'m home'}
+];
+const INTERESTS = [['food','🍽️','Food & wine'],['history','🏰','History'],['nature','🥾','Nature & hikes'],['beach','🏖️','Beaches'],['art','🎨','Art & design'],['markets','🧺','Local markets'],['kids','🎠','Kid adventures'],['night','🌙','Nightlife']];
+const MUSTS = ['Walkable base','Pool or beach','Great food scene','One splurge experience','Short flights','Kid-friendly stays'];
+const NOS = ['Long drives','Big crowds','Early starts','Hotel hopping','Tourist traps','Red-eye flights'];
+
+const TRIPS = [
+ {
+  id:'lisbon', name:'Lisbon & the Cascais Coast', country:'Portugal', fit:94, paceLabel:'Easy → Balanced',
+  hero:['#F4C27A','#E8875A','#2F6F8F','#1E4E66','#F8E3B8'], flight:'Direct · 6h 50m', flightPP:750, lodging:230, dailyPP:70,
+  why:['Direct overnight flight; one 6h time change','Only one hotel change all week','Castles, custard tarts and the sea, all walkable or a short train ride','October: about 73°F with the summer crowds gone'],
+  trade:['Skips Porto. It deserves a trip of its own.','Lisbon is steep; we added tuk-tuks for the hilliest stretches'],
+  proof:'Loved by 31 travelers like you this year',
+  hotels:2,
+  days:[
+   {d:'Sat', title:'Arrive & ease in', load:1, items:[
+     {time:'7:05', name:'Land in Lisbon (LIS)', n:'Overnight direct from PHL'},
+     {tr:'🚕', min:25, label:'Taxi to Alfama'},
+     {time:'9:30', name:'Check in · Memmo Alfama', n:'Early check-in requested', rest:true, rn:'Nap time is part of the plan, not a failure.'},
+     {time:'15:30', name:'Stroll Baixa to Praça do Comércio', d:'1.5h', n:'Flat, wide streets. An easy first outing.'},
+     {tr:'🚶', min:8, label:'Walk'},
+     {time:'18:30', name:'Early dinner · Time Out Market', d:'1h', n:'Something for everyone, no reservation needed'}],
+    ok:'Day 1 has just one outing. Arrival days run on fumes.'},
+   {d:'Sun', title:'Castle & old Lisbon', load:3, items:[
+     {tr:'🛺', min:10, label:'Tuk-tuk up the hill'},
+     {time:'10:00', name:'Castelo de São Jorge', d:'2h', n:'Ramparts, peacocks, the best view in the city', anchor:true},
+     {tr:'🚶', min:10, label:'Walk downhill'},
+     {time:'12:30', name:'Lunch · Pateo 13', d:'1h', n:'Grilled sardines on a tiny square'},
+     {time:'14:00', name:'Back at the hotel', rest:true, rn:'2 hours off. Protected.'},
+     {tr:'🚶', min:15, label:'Walk'},
+     {time:'17:30', name:'Sunset at Miradouro da Graça', d:'45m', n:'Locals, guitars, golden light'}],
+    ok:'Skipped the Tram 28 line, which often runs 60+ minutes on Sundays. The tuk-tuk gives the same views.'},
+   {d:'Mon', title:'Sintra palaces', load:5, items:[
+     {tr:'🚆', min:40, label:'Train Rossio → Sintra'},
+     {time:'9:30', name:'Pena Palace (timed entry)', d:'2.5h', n:'The fairytale one. Go early before the tour buses.', anchor:true},
+     {tr:'🚌', min:15, label:'Bus 434 to the village'},
+     {time:'12:30', name:'Lunch · Café Saudade', d:'1h', n:'Try the queijadas'},
+     {tr:'🚶', min:10, label:'Walk'},
+     {time:'14:00', name:'Quinta da Regaleira', d:'1.5h', n:'The initiation well. Lots of steep stairs.'},
+     {tr:'🚆', min:40, label:'Train back to Lisbon'},
+     {time:'17:30', name:'Back in Lisbon', n:'Dinner near the hotel'}],
+    flag:'Your heaviest day: 8 hours out and 1h 45m in transit. Want it lighter?',
+    ok:'Set for a Monday, when Sintra has about a third fewer visitors than on weekends.',
+    lighter:{load:3, items:[
+     {tr:'🚆', min:40, label:'Train Rossio → Sintra'},
+     {time:'9:30', name:'Pena Palace (timed entry)', d:'2.5h', n:'The fairytale one. Go early before the tour buses.', anchor:true},
+     {tr:'🚌', min:15, label:'Bus 434 to the village'},
+     {time:'12:30', name:'Lunch · Café Saudade', d:'1h', n:'Try the queijadas'},
+     {tr:'🚆', min:40, label:'Train back to Lisbon'},
+     {time:'15:00', name:'Pool & downtime', rest:true, rn:'Back by 3pm. Regaleira moves to "next time."'}],
+     ok:'Lighter now: 5.5 hours out and one palace done properly.'}},
+   {d:'Tue', title:'Belém by the river', load:3, items:[
+     {tr:'🚋', min:25, label:'Tram 15 to Belém'},
+     {time:'10:00', name:'Jerónimos Monastery', d:'1h', n:'Book the 10am slot. Lines build by 11.', anchor:true},
+     {tr:'🚶', min:5, label:'Walk'},
+     {time:'11:15', name:'Pastéis de Belém', d:'30m', n:'The original custard tarts, since 1837'},
+     {time:'12:00', name:'Riverside walk & Discoveries Monument', d:'1h', n:'Wide promenade, space to run around'},
+     {tr:'🚋', min:25, label:'Tram back'},
+     {time:'14:00', name:'Rest block', rest:true, rn:'2 hours off. Protected.'},
+     {time:'19:00', name:'Dinner · Cervejaria Ramiro', d:'1.5h', n:'Seafood institution. Arrive by 7.'}],
+    ok:'Two sights, both close together. No backtracking across town.'},
+   {d:'Wed', title:'Down to the coast', load:2, items:[
+     {time:'9:30', name:'Slow breakfast & check out', n:'No alarm today'},
+     {tr:'🚆', min:40, label:'Train Cais do Sodré → Cascais'},
+     {time:'12:00', name:'Check in · Farol Hotel, Cascais', n:'Your only hotel change'},
+     {time:'13:30', name:'Praia da Rainha', d:'2h', n:'Small, calm cove five minutes from the hotel'},
+     {time:'16:00', name:'Hotel pool', rest:true, rn:'Nothing scheduled. On purpose.'},
+     {time:'19:00', name:'Dinner · Mar do Inferno', d:'1.5h', n:'Fresh fish, ocean view'}],
+    ok:'One hotel change for the whole trip.'},
+   {d:'Thu', title:'The coast at your pace', load:2, items:[
+     {time:'9:30', name:'Bike the seaside path to Guincho', d:'2h', n:'Flat, 9 km each way, free city bikes', anchor:true},
+     {time:'12:00', name:'Lunch · Bar do Guincho', d:'1h', n:'Feet-in-the-sand lunch'},
+     {tr:'🚕', min:15, label:'Taxi back'},
+     {time:'14:00', name:'Pool & downtime', rest:true, rn:'3 hours. Read, swim, nap.'},
+     {time:'18:30', name:'Sunset at Boca do Inferno', d:'45m', n:'Waves crashing into sea caves'}],
+    ok:'Morning anchor, free afternoon. Matches your pace.'},
+   {d:'Fri', title:'Fly home rested', load:1, items:[
+     {time:'9:00', name:'Long breakfast', n:'One last pastel de nata'},
+     {tr:'🚗', min:35, label:'Car to LIS'},
+     {time:'13:10', name:'Flight LIS → PHL', n:'Lands 4:35pm. A full weekend to recover before work.'}],
+    ok:'A midday flight home: no 5am alarm.'}
+  ],
+  bookings:[
+   {name:'Flights PHL ⇄ LIS', note:'Fares climb after mid-August', tag:'urgent', done:true},
+   {name:'Memmo Alfama · 4 nights', note:'3 family rooms left for your dates', tag:'urgent'},
+   {name:'Pena Palace timed tickets', note:'Released 30 days ahead', tag:'urgent'},
+   {name:'Farol Hotel, Cascais · 2 nights', note:'Free cancellation until Sep 30', tag:'wait'},
+   {name:'Jerónimos 10am slot', note:'Book about 2 weeks ahead', tag:'wait'},
+   {name:'Dinners', note:'Only Ramiro is busy. Walk in early.', tag:'wait'}
+  ],
+  skips:[
+   ['Porto','3 hours each way. It deserves a trip of its own, and it\'ll still be there.'],
+   ['Tram 28','An hour in line for a 40-minute ride. Your tuk-tuk covers the same views.'],
+   ['Fátima & Óbidos day trip','4+ hours of driving for a weak match with your interests.'],
+   ['Every museum in Lisbon','We kept the two with the biggest payoff for your group. Seeing everything isn\'t the goal.']
+  ]
+ },
+ {
+  id:'mallorca', name:'Mallorca: Sóller & Palma', country:'Spain', fit:87, paceLabel:'Balanced',
+  hero:['#9AD0E0','#58A9C4','#1F7A8C','#E7C98E','#FFF4DA'], flight:'1 stop · ~11h', flightPP:900, lodging:260, dailyPP:85,
+  why:['Beaches and mountain villages in one place','Sea still warm in October (about 73°F)','One base in Sóller with a short tram to the beach'],
+  trade:['One connection each way (about 11h door to door)','A rental car is handy; drives run 30–45 minutes'],
+  proof:'Loved by 18 travelers like you this year', hotels:2,
+  days:[
+   {d:'Sat', title:'Arrive in Palma', load:2, items:[{time:'11:40', name:'Land in Palma (PMI)', n:'Via Madrid'},{tr:'🚕', min:20, label:'Taxi to old town'},{time:'14:00', name:'Hotel & siesta', rest:true, rn:'Rest first, explore later.'},{time:'18:30', name:'Cathedral & old-town stroll', d:'1.5h', n:'La Seu glows at sunset'}], ok:'One easy evening outing after the flight.'},
+   {d:'Sun', title:'Palma, slowly', load:3, items:[{time:'10:00', name:'Mercat de l\'Olivar', d:'1.5h', n:'Market brunch', anchor:true},{tr:'🚶', min:15, label:'Walk'},{time:'12:30', name:'Bellver Castle', d:'1.5h', n:'A round castle with views over the bay'},{time:'15:00', name:'Beach at Can Pere Antoni', rest:true, rn:'In town, no driving.'}], ok:'Everything is within 15 minutes of the hotel.'},
+   {d:'Mon', title:'Vintage train to Sóller', load:3, items:[{tr:'🚂', min:60, label:'Historic train Palma → Sóller'},{time:'11:00', name:'Check in · Sóller', n:'The one hotel change'},{time:'13:00', name:'Tram to Port de Sóller', d:'2h', n:'Lunch by the water', anchor:true},{time:'16:00', name:'Pool time', rest:true, rn:'Protected.'}], ok:'The scenic train is the transfer: travel time doubles as sightseeing.'},
+   {d:'Tue', title:'Mountain villages', load:4, items:[{tr:'🚗', min:35, label:'Drive to Valldemossa'},{time:'10:00', name:'Valldemossa', d:'2h', n:'Stone lanes and the Chopin cell', anchor:true},{tr:'🚗', min:25, label:'Drive to Deià'},{time:'13:00', name:'Lunch · Deià', d:'1.5h'},{tr:'🚗', min:20, label:'Back to Sóller'}], ok:'Done by 3pm, before the mountain roads get busy.'},
+   {d:'Wed', title:'Beach day', load:1, items:[{time:'10:00', name:'Platja d\'en Repic', d:'All day', n:'Shallow, calm water', rest:true, rn:'Nothing else planned.'}], ok:'A full rest day mid-trip.'},
+   {d:'Thu', title:'Boat to Sa Calobra', load:3, items:[{tr:'⛴️', min:45, label:'Boat from Port de Sóller'},{time:'11:00', name:'Torrent de Pareis gorge', d:'2h', n:'Short, dramatic walk', anchor:true},{tr:'⛴️', min:45, label:'Boat back'},{time:'16:00', name:'Downtime', rest:true, rn:'Protected.'}], ok:'Took the boat instead of a 90-minute hairpin drive.'},
+   {d:'Fri', title:'Fly home', load:1, items:[{tr:'🚗', min:40, label:'Drive to PMI'},{time:'12:30', name:'Flight PMI → PHL', n:'Via Madrid'}], ok:'Return the rental car at the airport.'}
+  ],
+  bookings:[{name:'Flights PHL ⇄ PMI', note:'Via Madrid', tag:'urgent'},{name:'Palma hotel · 2 nights', note:'Old town', tag:'urgent'},{name:'Sóller hotel · 4 nights', note:'With pool', tag:'urgent'},{name:'Rental car · 3 days', note:'Small car for narrow roads', tag:'wait'},{name:'Sóller train tickets', note:'Buy the day before', tag:'wait'}],
+  skips:[['Magaluf & party beaches','Wrong vibe for your group.'],['Driving the whole island','We kept to the northwest so most days have zero or short drives.'],['Caves of Drach','A 75-minute drive each way and big crowds.']]
+ },
+ {
+  id:'kyoto', name:'Kyoto & Osaka', country:'Japan', fit:71, paceLabel:'Balanced → Full', stretch:true,
+  hero:['#F6D3C4','#E99A8B','#8B5E6B','#4A3B52','#FFF1EA'], flight:'1 stop · ~16h', flightPP:1400, lodging:210, dailyPP:75,
+  why:['Some of the best food and history anywhere','Superb trains; you never need a car','Very safe, easy with kids'],
+  trade:['16h+ of travel and a 13h time change cost you about 2 of your 7 days','Late-October foliage crowds; temple days start early'],
+  proof:'Loved by 12 travelers like you, mostly on 10+ day trips', hotels:2,
+  days:[
+   {d:'Sat', title:'Travel day', load:2, items:[{time:'—', name:'PHL → KIX', n:'~16h with one stop. Land Sunday afternoon.'}], ok:'This day is mostly in the air.'},
+   {d:'Sun', title:'Arrive in Osaka', load:2, items:[{tr:'🚆', min:50, label:'Train to Namba'},{time:'17:00', name:'Hotel & early night', rest:true, rn:'Jet lag will hit hard.'},{time:'19:00', name:'Dotonbori street food', d:'1h', n:'Takoyaki, neon'}], ok:'Kept to one short outing.'},
+   {d:'Mon', title:'Osaka', load:3, items:[{time:'9:00', name:'Osaka Castle', d:'2h', anchor:true},{tr:'🚇', min:20, label:'Metro'},{time:'12:00', name:'Kuromon Market lunch', d:'1h'},{time:'14:00', name:'Rest block', rest:true, rn:'Protected.'}], ok:'Morning only, so you can recover.'},
+   {d:'Tue', title:'To Kyoto', load:4, items:[{tr:'🚆', min:30, label:'Train to Kyoto'},{time:'10:30', name:'Fushimi Inari', d:'2h', n:'Go partway up; the crowds thin out above', anchor:true},{time:'14:00', name:'Check in · Kyoto', rest:true, rn:'2 hours off.'},{time:'18:00', name:'Pontocho dinner', d:'1.5h'}], ok:'Inari at 10:30 on a weekday, not a weekend.'},
+   {d:'Wed', title:'Eastern Kyoto', load:5, items:[{time:'7:30', name:'Kiyomizu-dera', d:'1.5h', n:'Early, before the tour groups', anchor:true},{tr:'🚶', min:20, label:'Walk'},{time:'9:30', name:'Sannenzaka lanes', d:'1.5h'},{tr:'🚶', min:25, label:'Walk'},{time:'12:00', name:'Gion & Yasaka Shrine', d:'1.5h'}], ok:'Clustered sights to save walking.', flag:'An early start, which is on your hard-no list. This day is the trade-off.'},
+   {d:'Thu', title:'Arashiyama', load:3, items:[{tr:'🚆', min:25, label:'Train'},{time:'9:00', name:'Bamboo grove & monkey park', d:'3h', anchor:true},{time:'14:00', name:'Rest', rest:true, rn:'Protected.'}], ok:'Back by lunch.'},
+   {d:'Fri', title:'Fly home', load:2, items:[{tr:'🚆', min:75, label:'Haruka train to KIX'},{time:'11:00', name:'KIX → PHL', n:'Lands the same day, exhausted'}], ok:'Consider adding 3 days. This trip shines at 10.'}
+  ],
+  bookings:[{name:'Flights PHL ⇄ KIX', note:'Book early for October', tag:'urgent'},{name:'Osaka hotel · 2 nights', tag:'urgent', note:'Namba'},{name:'Kyoto ryokan · 3 nights', note:'Sells out for foliage season', tag:'urgent'},{name:'Train passes', note:'Buy on arrival', tag:'wait'}],
+  skips:[['Tokyo','Not in 7 days. Seriously.'],['Nara day trip','Lovely, but it would make three full days in a row.'],['Universal Studios','A full day of queues; save it for a longer trip.']]
+ }
+];
+
+/* ================= state ================= */
+const fresh = () => ({days:7, month:'Oct', budget:'5–8k', party:'family', from:CITIES[0], pace:null, interests:[], musts:[], nos:[], q:0, trip:null, lighter:{}, booked:{}, stack:[]});
+let S = fresh();
+const app = document.getElementById('app');
+document.getElementById('logoBig').innerHTML = LOGO(40);
+
+/* ================= helpers ================= */
+const $ = s => app.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const trip = () => TRIPS.find(t => t.id === S.trip);
+const party = () => PARTY[S.party];
+function cost(t){ const n = party().n, nights = S.days - 1; return Math.round((t.flightPP*n + t.lodging*nights + t.dailyPP*n*S.days)/100)*100; }
+const money = v => '$' + v.toLocaleString('en-US');
+function budgetCheck(t){ const b = BUDGETS.find(x => x[0] === S.budget), c = cost(t);
+  if (c > b[2]) return {ok:false, text:`About ${money(c - b[2])} over your $${S.budget}`};
+  return {ok:true, text:`${money(c)} · within your $${S.budget}`}; }
+function daysOf(t){ return t.days.map((d,i) => (S.lighter[t.id+i] && d.lighter) ? {...d, ...d.lighter, flag:null, swapped:true} : d); }
+function transitMin(day){ return day.items.reduce((a,x) => a + (x.tr ? x.min : 0), 0); }
+const fmtMin = m => m >= 60 ? `${Math.floor(m/60)}h ${m%60 ? (m%60)+'m' : ''}`.trim() : `${m}m`;
+const loadWord = l => ['','Easy','Easy','Balanced','Busy','Full'][l];
+
+function heroArt(c, tall){
+  const h = tall ? 170 : 140;
+  return `<svg viewBox="0 0 390 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs><linearGradient id="g${c[0].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+   <rect width="390" height="${h}" fill="url(#g${c[0].slice(1)})"/>
+   <circle cx="290" cy="${h*.42}" r="30" fill="${c[4]}" opacity=".9"/>
+   <path d="M0 ${h*.62} C70 ${h*.45} 120 ${h*.5} 190 ${h*.6} S320 ${h*.42} 390 ${h*.55} V${h} H0Z" fill="${c[2]}" opacity=".85"/>
+   <path d="M0 ${h*.78} C90 ${h*.68} 170 ${h*.82} 250 ${h*.74} S360 ${h*.7} 390 ${h*.76} V${h} H0Z" fill="${c[3]}"/>
+   ${tall ? '' : `<path d="M20 ${h*.88} q20 -6 40 0 t40 0 M250 ${h*.9} q20 -6 40 0 t40 0" stroke="${c[4]}" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`}
+  </svg>`;
+}
+function topbar(title, opts = {}){
+  return `<div class="topbar">
+    <button class="iconbtn" data-a="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#1E3A32" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="mini">${LOGO(22)}${title || 'Leeway'}</div>
+    <button class="textbtn" data-a="restart">Start over</button></div>`;
+}
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2500); }
+
+/* ================= screens ================= */
+const screens = {
+ welcome(){ return `<section class="screen welcome" data-screen="welcome">
+   <div class="brandline">${LOGO(30,'#F7F2E8','#1E3A32')}Leeway</div>
+   <div class="art"><svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A32"/><stop offset="1" stop-color="#2F5547"/></linearGradient></defs>
+     <rect width="390" height="300" fill="url(#wsky)"/>
+     <circle cx="250" cy="190" r="62" fill="#D8643A"/><circle cx="250" cy="190" r="86" fill="#D8643A" opacity=".14"/>
+     <path d="M0 210 C80 170 150 200 220 214 S340 180 390 196 V300 H0Z" fill="#274A3E"/>
+     <path d="M0 240 C90 222 170 252 260 238 S360 226 390 234 V300 H0Z" fill="#1E3A32"/>
+     <path d="M40 262 q22 -8 44 0 t44 0 t44 0 M220 276 q22 -8 44 0 t44 0" stroke="#EFB443" stroke-width="2.5" fill="none" opacity=".7" stroke-linecap="round"/>
+     <g fill="#F7F2E8" opacity=".55"><circle cx="60" cy="110" r="1.6"/><circle cx="120" cy="84" r="1.2"/><circle cx="330" cy="96" r="1.4"/><circle cx="180" cy="128" r="1"/></g>
+   </svg></div>
+   <div class="content">
+     <h1>Your time off,<br><em>well spent.</em></h1>
+     <p class="sub">Three trip plans that fit you, each already checked for pace, travel time, crowds and budget.</p>
+     <div class="props">
+       <div class="prop"><span class="dot">🎯</span><span><b>Fewer, better options.</b> Three plans, each explaining why it fits you.</span></div>
+       <div class="prop"><span class="dot">🌿</span><span><b>Room to breathe.</b> Rest is built in, and no day is quietly overpacked.</span></div>
+       <div class="prop"><span class="dot">🤝</span><span><b>Confidence before you pay.</b> See what's booked, what's skipped, and why that's fine.</span></div>
+     </div>
+   </div>
+   <div class="footer"><button class="btn" data-a="go" data-to="setup">Plan my trip →</button><div class="fine">Takes about 2 minutes · No sign-up</div></div>
+ </section>`; },
+
+ setup(){ return `<section class="screen" data-screen="setup">${topbar()}
+  <div class="scroll">
+   <div class="eyebrow">Step 1 of 2 · The basics</div>
+   <h2>Let's frame the trip.</h2>
+   <div class="section"><div class="label">How many days?<span>door to door</span></div>
+     <div class="stepper"><button data-a="days" data-v="-1" aria-label="Fewer days">−</button><div class="v" id="daysV">${S.days}<small>days</small></div><button data-a="days" data-v="1" aria-label="More days">+</button></div></div>
+   <div class="section"><div class="label">When?</div><div class="chips">${MONTHS.map(m => `<button class="chip ${S.month===m?'on':''}" data-a="set" data-k="month" data-v="${m}">${m}</button>`).join('')}</div></div>
+   <div class="section"><div class="label">Who's coming?</div><div class="seg">${Object.entries(PARTY).map(([k,p]) => `<button class="opt ${S.party===k?'on':''}" data-a="set" data-k="party" data-v="${k}"><span class="e">${p.e}</span><b>${p.label}</b><small>${p.desc}</small></button>`).join('')}</div></div>
+   <div class="section"><div class="label">Total budget<span>flights + stays + spending</span></div><div class="chips">${BUDGETS.map(b => `<button class="chip ${S.budget===b[0]?'on':''}" data-a="set" data-k="budget" data-v="${b[0]}">$${b[0]}</button>`).join('')}</div></div>
+   <div class="section"><div class="label">Flying from</div><select class="select" id="from" aria-label="Departure city">${CITIES.map(c => `<option ${S.from===c?'selected':''}>${c}</option>`).join('')}</select></div>
+  </div>
+  <div class="footer"><button class="btn" data-a="go" data-to="intake">Continue</button></div></section>`; },
+
+ intake(){
+  const q = S.q, bars = [0,1,2,3].map(i => `<i class="${i<=q?'on':''}"></i>`).join('');
+  let body = '', cta = '';
+  if (q === 0){
+   body = `<div class="count">Question 1 of 4</div><h2>What does a great vacation day feel like?</h2>
+    <div class="pace">${PACES.map(p => `<button class="opt ${S.pace===p.id?'on':''}" data-a="pace" data-v="${p.id}"><span class="e">${p.e}</span><span><b>${p.t}</b><small>${p.s}</small></span></button>`).join('')}</div>`;
+  } else if (q === 1){
+   body = `<div class="count">Question 2 of 4</div><h2>What makes a trip for you?</h2><p class="sub">Pick up to four.</p>
+    <div class="tiles">${INTERESTS.map(([k,e,t]) => `<button class="tile ${S.interests.includes(k)?'on':''}" data-a="toggle" data-k="interests" data-v="${k}" data-max="4"><span class="e">${e}</span><b>${t}</b></button>`).join('')}</div>`;
+   cta = `<button class="btn" data-a="next" ${S.interests.length?'':'disabled'}>Next</button>`;
+  } else if (q === 2){
+   body = `<div class="count">Question 3 of 4</div><h2>Any must-haves?</h2><p class="sub">The things that make or break it.</p>
+    <div class="chips" style="margin-top:20px">${MUSTS.map(m => `<button class="chip ${S.musts.includes(m)?'on':''}" data-a="toggle" data-k="musts" data-v="${m}">${m}</button>`).join('')}</div>`;
+   cta = `<button class="btn" data-a="next">${S.musts.length ? 'Next' : 'Skip'}</button>`;
+  } else {
+   body = `<div class="count">Question 4 of 4</div><h2>And your hard no's?</h2><p class="sub">We'll design around them.</p>
+    <div class="chips" style="margin-top:20px">${NOS.map(m => `<button class="chip nochip ${S.nos.includes(m)?'on':''}" data-a="toggle" data-k="nos" data-v="${m}">🚫 ${m}</button>`).join('')}</div>`;
+   cta = `<button class="btn terra" data-a="build">Build my trips ✨</button>`;
+  }
+  return `<section class="screen" data-screen="intake">${topbar()}<div class="progress">${bars}</div>
+   <div class="scroll"><div class="eyebrow">Step 2 of 2 · Your style</div><div class="qcard">${body}</div></div>
+   ${cta ? `<div class="footer">${cta}</div>` : ''}</section>`;
+ },
+
+ loading(){
+  const ints = S.interests.map(k => INTERESTS.find(i => i[0]===k)[2].toLowerCase());
+  const steps = [`Matching 1,240 real itineraries to your profile`, `Prioritizing ${ints.slice(0,2).join(' & ') || 'your interests'}`, `Checking ${S.month} weather, crowds & closures`, `Pacing every day for a ${(PACES.find(p=>p.id===S.pace)||PACES[1]).id} rhythm`, `Cutting 31 options that didn't fit`];
+  return `<section class="screen loading" data-screen="loading">
+   <div class="orb"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E6DECD" stroke-width="6"/><g class="spin"><path d="M60 8 a52 52 0 0 1 52 52" stroke="#D8643A" stroke-width="6" fill="none" stroke-linecap="round"/></g><circle cx="60" cy="64" r="16" fill="#D8643A"/><rect x="36" y="64" width="48" height="20" fill="#F7F2E8"/><path d="M40 70c7-5 13 5 20 0s13 5 20 0" stroke="#1E3A32" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+   <h2>Building trips that fit you</h2>
+   <div class="lsteps">${steps.map((s,i) => `<div class="lstep" id="ls${i}"><i>✓</i>${esc(s)}</div>`).join('')}</div>
+  </section>`;
+ },
+
+ results(){
+  const p = party();
+  return `<section class="screen" data-screen="results">${topbar()}
+   <div class="scroll">
+    <div class="eyebrow">Curated for you</div>
+    <h2>Three trips that fit.<br>We'd pick the first.</h2>
+    <div class="summaryline"><span class="pill">${p.e} ${p.label}${p.n>1?' of '+p.n:''}</span><span class="pill">${S.days} days · ${S.month}</span><span class="pill">$${S.budget}</span><span class="pill">${(PACES.find(x=>x.id===S.pace)||PACES[1]).e} ${(PACES.find(x=>x.id===S.pace)||PACES[1]).t}</span></div>
+    ${TRIPS.map((t,i) => { const b = budgetCheck(t); const maxT = Math.max(...t.days.map(transitMin));
+     const restN = t.days.filter(d => d.items.some(x => x.rest)).length;
+     const why = [...t.why]; if (i === 0) why.unshift(`No day over ${fmtMin(maxT)} in transit, and protected rest on ${restN} of ${t.days.length} days`);
+     return `<article class="trip" data-trip="${t.id}">
+      <div class="hero">${heroArt(t.hero)}<span class="badge">${t.stretch ? '🧭 Stretch pick' : '✅ Plan checked'}</span>${i===0?'<span class="badge alt">Best fit</span>':''}<div class="fit"><div><b>${t.fit}</b><small>FIT</small></div></div></div>
+      <div class="body"><h3>${t.name}</h3><div class="meta">${t.country} · ${t.flight} · ${t.paceLabel}</div>
+       <div class="meta" style="color:${b.ok?'var(--sage-d)':'var(--terra-d)'};font-weight:650">${b.ok?'●':'▲'} ${b.text}</div>
+       <div class="why"><h4>Why it fits you</h4><ul>${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
+       <div class="trade"><h4>Trade-offs</h4><ul>${t.trade.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
+       <div class="proof"><span class="faces"><i style="background:#D8643A"></i><i style="background:#5E8467"></i><i style="background:#EFB443"></i></span>${t.proof}</div>
+       <button class="btn ${i?'ghost':''}" data-a="open" data-v="${t.id}">See the day-by-day →</button></div>
+     </article>`; }).join('')}
+    <p class="reassure">We cut 31 other options so you don't have to compare them.</p>
+   </div></section>`;
+ },
+
+ itinerary(){
+  const t = trip(), days = daysOf(t);
+  const maxT = Math.max(...days.map(transitMin)), rests = days.filter(d => d.items.some(x => x.rest)).length, b = budgetCheck(t);
+  return `<section class="screen" data-screen="itinerary">${topbar(t.country)}
+   <div class="scroll" id="iscroll">
+    <div class="ihero">${heroArt(t.hero, true)}<div class="ttl"><div>${S.days} days · ${S.month} · ${party().label}</div><h2>${t.name}</h2></div></div>
+    <div class="checks">
+     <div class="check"><b>${fmtMin(maxT)}</b>longest transit day</div>
+     <div class="check"><b>${rests} of ${days.length}</b>days with protected rest</div>
+     <div class="check"><b>${t.hotels - 1}</b>hotel change${t.hotels-1===1?'':'s'}</div>
+     <div class="check"><b>${money(cost(t))}</b>${b.ok?'within budget':'over budget'}</div>
+    </div>
+    <div class="daytabs">${days.map((d,i) => `<button class="daytab ${i===0?'on':''}" data-a="jump" data-v="${i}"><small>${d.d.toUpperCase()}</small><b>${i+1}</b></button>`).join('')}</div>
+    ${days.map((d,i) => `<div class="day" id="day${i}">
+      <div class="dayhead"><div><small>Day ${i+1} · ${d.d}</small><h3>${d.title}</h3></div>
+       <div class="meter l${d.load}"><div class="bars">${[1,2,3,4,5].map(n => `<i class="${n<=d.load?'on':''}"></i>`).join('')}</div><small>${loadWord(d.load).toUpperCase()}</small></div></div>
+      <div class="timeline">${d.items.map(x => x.tr
+        ? `<div class="transit"><span>${x.tr} ${x.label} · ${fmtMin(x.min)}</span></div>`
+        : `<div class="item ${x.rest?'rest':''} ${x.anchor?'anchor':''}"><div class="t">${x.rest?'🌿':x.time}</div><div><b>${esc(x.name)}</b>${x.d?`<span class="d">${x.d}</span>`:''}${x.n?`<div class="n">${esc(x.n)}</div>`:''}${x.rn?`<div class="n">${esc(x.rn)}</div>`:''}</div></div>`).join('')}</div>
+      ${d.flag ? `<div class="note flag">⚠️ <span>${esc(d.flag)}</span></div>` : ''}
+      ${d.lighter && !d.swapped ? `<button class="swap" data-a="lighter" data-v="${i}">Make this day lighter</button>` : ''}
+      ${d.swapped ? `<button class="swap done" data-a="lighter" data-v="${i}">✓ Lighter version applied · undo</button>` : ''}
+      ${d.ok ? `<div class="note ok">✓ <span>${esc(d.ok)}</span></div>` : ''}
+     </div>`).join('')}
+   </div>
+   <div class="footer"><button class="btn" data-a="go" data-to="summary">This feels right → Review</button></div></section>`;
+ },
+
+ summary(){
+  const t = trip(), days = daysOf(t), b = budgetCheck(t);
+  const booked = t.bookings.filter((x,i) => S.booked[t.id+i] ?? x.done).length;
+  const heavy = days.filter(d => d.load >= 5).length;
+  const score = Math.min(99, t.fit - 6 + booked*2 + (heavy ? 0 : 4));
+  const C = 2*Math.PI*38, off = C*(1-score/100);
+  return `<section class="screen" data-screen="summary">${topbar('Your plan')}
+   <div class="scroll">
+    <div class="eyebrow">Ready when you are</div>
+    <h2>${t.name}</h2>
+    <div class="ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" stroke="rgba(247,242,232,.15)" stroke-width="8" fill="none"/><circle cx="46" cy="46" r="38" stroke="#EFB443" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#F7F2E8">${score}</text></svg>
+     <div><h3>Plan confidence</h3><p>${heavy ? '1 full day left. Fine if that\'s your choice.' : 'Every day is paced and checked.'} ${booked} of ${t.bookings.length} booked.</p></div></div>
+
+    <div class="section"><div class="label">Booked vs. still open<span>tap to mark booked</span></div>
+     <div class="card">${t.bookings.map((x,i) => { const on = S.booked[t.id+i] ?? x.done;
+      return `<button class="row ${on?'on':''}" data-a="book" data-v="${i}"><span class="box">${on?'✓':''}</span><span class="txt"><b>${esc(x.name)}</b><small>${esc(x.note)}</small></span><span class="tag ${on?'booked':x.tag}">${on?'Booked':x.tag==='urgent'?'Book soon':'Can wait'}</span></button>`; }).join('')}</div></div>
+
+    <div class="section"><div class="label">Skipping on purpose</div>
+     <div class="card">${t.skips.map(s => `<div class="skip"><span class="x">✂️</span><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div></div>`).join('')}</div>
+     <p class="reassure">You won't see everything. You'll actually enjoy what you do see.</p></div>
+
+    <div class="section"><div class="label">Checks passed</div>
+     <div class="card">
+      <div class="skip"><span class="x" style="background:var(--sage)">🕒</span><div><b>No day over ${fmtMin(Math.max(...days.map(transitMin)))} in transit</b></div></div>
+      <div class="skip"><span class="x" style="background:var(--sage)">🌿</span><div><b>Rest built into ${days.filter(d=>d.items.some(x=>x.rest)).length} of ${days.length} days</b></div></div>
+      <div class="skip"><span class="x" style="background:${b.ok?'var(--sage)':'var(--terra-soft)'}">💳</span><div><b>${b.text}</b></div></div>
+      <div class="skip"><span class="x" style="background:var(--sage)">🌦️</span><div><b>${S.month} weather & crowds checked</b></div></div>
+     </div></div>
+   </div>
+   <div class="footer"><div class="two"><button class="btn ghost" data-a="restart">Start over</button><button class="btn terra" data-a="share">Share with partner</button></div></div></section>`;
+ }
+};
+
+/* ================= render & nav ================= */
+let current = 'welcome';
+function render(name, push = true){
+  if (push && current !== name && current !== 'loading') S.stack.push(current);
+  current = name; app.innerHTML = screens[name]();
+  const sc = $('.scroll'); if (sc) sc.scrollTop = 0;
+  if (name === 'loading') runLoading();
+  if (name === 'itinerary') watchDays();
+}
+function back(){
+  if (current === 'intake' && S.q > 0){ S.q--; return render('intake', false); }
+  const prev = S.stack.pop(); if (prev) render(prev, false);
+}
+function runLoading(){
+  const n = 5; let i = 0;
+  const tick = () => { if (current !== 'loading') return;
+    if (i > 0) document.getElementById('ls'+(i-1))?.classList.add('done');
+    if (i < n){ document.getElementById('ls'+i)?.classList.add('on'); i++; setTimeout(tick, 520); }
+    else setTimeout(() => current === 'loading' && render('results'), 450); };
+  setTimeout(tick, 250);
+}
+function watchDays(){
+  const sc = document.getElementById('iscroll');
+  sc.addEventListener('scroll', () => {
+    const days = [...app.querySelectorAll('.day')]; let idx = 0;
+    days.forEach((d,i) => { if (d.getBoundingClientRect().top - sc.getBoundingClientRect().top < 140) idx = i; });
+    app.querySelectorAll('.daytab').forEach((b,i) => b.classList.toggle('on', i === idx));
+  }, {passive:true});
+}
+function openShare(){
+  const t = trip(), wrap = document.createElement('div');
+  const ds = daysOf(t), restN = ds.filter(d => d.items.some(x => x.rest)).length, changes = t.hotels - 1;
+  wrap.innerHTML = `<div class="scrim" data-a="close"></div><div class="sheet" role="dialog" aria-label="Share plan">
+    <div class="grab"></div><h3>Share with your partner</h3>
+    <p class="sub" style="margin-top:4px">They can react to any day and suggest swaps. No account needed.</p>
+    <div class="msg">"I think I found our trip: ${S.days} days, ${esc(t.name)} in ${S.month}. Downtime is built into ${restN} of ${ds.length} days, and there's only ${changes === 1 ? 'one hotel change' : changes + ' hotel changes'}. Take a look and tell me what you'd change 👇"
+     <div class="link">${LOGO(34)}<div><b>${esc(t.name)}</b><small>leeway.travel/p/7KQ2 · ${S.days} days · confidence checked</small></div></div></div>
+    <div class="two" style="margin-top:16px"><button class="btn ghost" data-a="copy">Copy link</button><button class="btn" data-a="send">Send via Messages</button></div>
+  </div>`;
+  wrap.id = 'sheet'; app.appendChild(wrap);
+}
+const closeSheet = () => document.getElementById('sheet')?.remove();
+
+app.addEventListener('change', e => { if (e.target.id === 'from') S.from = e.target.value; });
+app.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, v = el.dataset.v, k = el.dataset.k;
+  switch (a){
+    case 'go': return render(el.dataset.to);
+    case 'back': return back();
+    case 'restart': S = fresh(); current = 'welcome'; return render('welcome', false);
+    case 'days': S.days = Math.min(14, Math.max(3, S.days + Number(v))); $('#daysV').innerHTML = `${S.days}<small>days</small>`; return;
+    case 'set': S[k] = v; app.querySelectorAll(`[data-k="${k}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); return;
+    case 'pace': S.pace = v; app.querySelectorAll('[data-a="pace"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); setTimeout(() => { S.q = 1; render('intake', false); }, 280); return;
+    case 'toggle': { const arr = S[k], i = arr.indexOf(v), max = Number(el.dataset.max || 99);
+      if (i >= 0) arr.splice(i,1); else if (arr.length < max) arr.push(v); else { toast(`Up to ${max}. Choose your favorites.`); return; }
+      return render('intake', false); }
+    case 'next': S.q++; return render('intake', false);
+    case 'build': return render('loading');
+    case 'open': S.trip = v; return render('itinerary');
+    case 'jump': { const d = document.getElementById('day'+v); d && d.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    case 'lighter': { const key = S.trip + v; S.lighter[key] = !S.lighter[key]; const sc = $('.scroll').scrollTop; render('itinerary', false); $('.scroll').scrollTop = sc; toast(S.lighter[key] ? 'Day lightened. Confidence went up.' : 'Original day restored'); return; }
+    case 'book': { const t = trip(), key = t.id + v, cur = S.booked[key] ?? t.bookings[v].done; S.booked[key] = !cur; const sc = $('.scroll').scrollTop; render('summary', false); $('.scroll').scrollTop = sc; return; }
+    case 'share': return openShare();
+    case 'close': return closeSheet();
+    case 'copy': closeSheet(); return toast('Link copied');
+    case 'send': closeSheet(); return toast('Sent! We\'ll tell you when they react.');
+  }
+});
+render('welcome', false);
+
+/* scale the phone frame to fit shorter laptop screens */
+function fitPhone(){
+  const ph = document.getElementById('phone');
+  if (innerWidth <= 520){ ph.style.zoom = ''; return; }
+  ph.style.zoom = Math.min(1, (innerHeight - 48) / 870).toFixed(3);
+}
+addEventListener('resize', fitPhone); fitPhone();
+</script>
+</body>
+</html>
