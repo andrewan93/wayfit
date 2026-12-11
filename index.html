@@ -521,7 +521,7 @@ const screens = {
 
  loading(){
   const ints = S.interests.map(k => INTERESTS.find(i => i[0]===k)[2].toLowerCase());
-  const steps = [`Matching 1,240 real itineraries to your profile`, `Prioritizing ${ints.slice(0,2).join(' & ') || 'your interests'}`, `Checking ${S.month} weather, crowds & closures`, `Pacing every day for a ${(PACES.find(p=>p.id===S.pace)||PACES[1]).id} rhythm`, `Cutting 31 options that didn't fit`];
+  const steps = [`Comparing 1,240 itineraries to your profile`, `Prioritizing ${ints.slice(0,2).join(' and ') || 'your interests'}`, `Checking ${S.month} weather, crowds & closures`, `Pacing every day for a ${(PACES.find(p=>p.id===S.pace)||PACES[1]).id} rhythm`, `Cutting 31 options that didn't fit`];
   return `<section class="screen loading" data-screen="loading">
    <div class="orb"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E6DECD" stroke-width="6"/><g class="spin"><path d="M60 8 a52 52 0 0 1 52 52" stroke="#D8643A" stroke-width="6" fill="none" stroke-linecap="round"/></g><circle cx="60" cy="64" r="16" fill="#D8643A"/><rect x="36" y="64" width="48" height="20" fill="#F7F2E8"/><path d="M40 70c7-5 13 5 20 0s13 5 20 0" stroke="#1E3A32" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
    <h2>Building trips that fit you</h2>
